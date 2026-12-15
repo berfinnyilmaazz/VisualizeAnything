@@ -1,0 +1,21 @@
+{
+  "name": "visualize-anything",
+  "version": "0.1.0",
+  "description": "Yazıyı özetleyip görselleştiren araç: zihin haritası, zaman çizelgesi, süreç, karşılaştırma ve daha fazlası.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "render": "node cli/render.js",
+    "example": "node cli/render.js examples/ornek-fotosentez.json --open"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "@google/genai": "^3.6.1",
+    "openai": "^7.62.0"
+  }
+}

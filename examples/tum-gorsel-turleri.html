@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎨 Görsel Türleri Galerisi · VisualizeAnything</title>
+<style>
+body { margin: 0; padding: 32px 18px 60px; background: #f3f4fa; }
+.va-footer { text-align: center; color: #8a93a3; font: 13px system-ui, sans-serif; margin-top: 28px; }
+/* VisualizeAnything — görsel özet stilleri (web arayüzü ve dışa aktarılan HTML ortak kullanır) */
+.va-root {
+  --ink: #1f2430;
+  --muted: #5f6b7a;
+  --bg-card: #ffffff;
+  --line: #e7e9f0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  line-height: 1.45;
+}
+.va-root h1, .va-root h2, .va-root p { margin: 0; }
+.va-emoji { margin-right: 6px; }
+
+.va-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 6px 24px rgba(30, 40, 80, 0.06);
+}
+.va-sec-title { font-size: 1.15rem; margin-bottom: 16px !important; }
+
+/* Başlık */
+.va-hero {
+  display: flex; gap: 20px; align-items: center;
+  padding: 28px 30px; border-radius: 24px; color: #fff;
+  background: linear-gradient(135deg, #6C5CE7 0%, #0984E3 55%, #00A8A8 100%);
+  box-shadow: 0 12px 32px rgba(60, 60, 160, 0.25);
+}
+.va-hero-emoji {
+  font-size: 3.2rem; width: 84px; height: 84px; flex: none;
+  display: grid; place-items: center; border-radius: 22px; background: rgba(255, 255, 255, 0.18);
+}
+.va-hero h1 { font-size: 1.9rem; line-height: 1.2; }
+.va-tldr { margin-top: 8px !important; font-size: 1.08rem; opacity: 0.95; }
+
+/* Ana fikirler */
+.va-summary { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.va-summary li { display: flex; gap: 12px; align-items: center; font-size: 1.05rem; }
+.va-sum-num {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--c);
+}
+
+/* Görsel kartı başlığı */
+.va-visual-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.va-visual-head h2 { font-size: 1.3rem; }
+.va-badge {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px; background: #eef0ff; color: #4b3fd1;
+}
+.va-caption { color: var(--muted); margin-bottom: 14px !important; }
+.va-visual > :last-child { margin-top: 14px; }
+.va-scroll { overflow-x: auto; padding-bottom: 6px; }
+
+/* Zihin haritası */
+.va-mm { position: relative; width: 100%; min-width: 860px; }
+.va-mm-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.va-mm-node {
+  position: absolute; transform: translate(-50%, -50%); text-align: center;
+  border-radius: 14px; padding: 8px 12px; max-width: 170px; line-height: 1.25;
+}
+.va-mm-center {
+  background: #2D3436; color: #fff; font-weight: 800; font-size: 1.15rem;
+  padding: 16px 20px; border-radius: 20px; max-width: 210px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); z-index: 3;
+}
+.va-mm-branch {
+  background: var(--c); color: #fff; font-weight: 700; font-size: 1rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); z-index: 2;
+}
+.va-mm-leaf {
+  background: #fff; border: 2px solid var(--c); font-size: 0.88rem; max-width: 150px; z-index: 1;
+}
+
+/* Zaman çizelgesi */
+.va-tl { list-style: none; margin: 0; padding: 0 0 0 8px; position: relative; }
+.va-tl::before { content: ""; position: absolute; left: 30px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--line); }
+.va-tl-item { display: flex; gap: 18px; align-items: flex-start; padding: 8px 0; position: relative; }
+.va-tl-dot {
+  flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--c);
+  display: grid; place-items: center; font-size: 1.4rem; border: 4px solid #fff; box-shadow: 0 0 0 2px var(--c); z-index: 1;
+}
+.va-tl-card { flex: 1; border-left: 5px solid var(--c); background: #fafbff; border-radius: 12px; padding: 10px 16px; }
+.va-tl-date { font-weight: 800; color: var(--c); font-size: 0.95rem; }
+.va-tl-title { font-weight: 700; font-size: 1.05rem; }
+.va-tl-card p { color: var(--muted); margin-top: 2px !important; }
+
+/* Süreç */
+.va-proc { display: flex; align-items: stretch; gap: 8px; padding-top: 16px; }
+.va-proc-step {
+  flex: 1 1 0; min-width: 112px; position: relative; text-align: center;
+  background: #fff; border: 2px solid var(--c); border-radius: 16px; padding: 22px 12px 14px;
+}
+.va-proc-num {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800;
+  display: grid; place-items: center; font-size: 0.9rem;
+}
+.va-proc-icon { font-size: 2rem; }
+.va-proc-title { font-weight: 700; margin-top: 4px; }
+.va-proc-step p { color: var(--muted); font-size: 0.9rem; margin-top: 4px !important; }
+.va-proc-arrow { align-self: center; font-size: 1.6rem; color: #b5bccb; }
+
+/* Döngü */
+.va-cy { position: relative; width: 100%; max-width: 640px; min-width: 520px; aspect-ratio: 1; margin: 0 auto; }
+.va-cy svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.va-cy-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 3.2rem; opacity: 0.35; }
+.va-cy-node {
+  position: absolute; transform: translate(-50%, -50%); width: 150px; text-align: center;
+  background: #fff; border: 3px solid var(--c); border-radius: 16px; padding: 8px 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+.va-cy-icon { font-size: 1.6rem; }
+.va-cy-title { font-weight: 700; font-size: 0.95rem; color: var(--c); }
+.va-cy-node p { font-size: 0.8rem; color: var(--muted); }
+
+/* Karşılaştırma */
+.va-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.va-cmp-col { border-radius: 16px; overflow: hidden; border: 2px solid var(--c); background: #fff; }
+.va-cmp-head { background: var(--c); color: #fff; font-weight: 800; font-size: 1.1rem; padding: 12px 16px; }
+.va-cmp-col ul { margin: 0; padding: 12px 16px 14px 34px; display: grid; gap: 6px; }
+.va-cmp-col li::marker { color: var(--c); }
+
+/* Hiyerarşi (organizasyon şeması) */
+.va-hi { display: flex; justify-content: center; min-width: max-content; padding: 4px 8px; }
+.va-hi ul { display: flex; justify-content: center; padding: 22px 0 0; margin: 0; position: relative; list-style: none; }
+.va-hi > ul { padding-top: 0; }
+.va-hi li { display: flex; flex-direction: column; align-items: center; position: relative; padding: 22px 8px 0; }
+.va-hi > ul > li { padding-top: 0; }
+.va-hi li::before, .va-hi li::after {
+  content: ""; position: absolute; top: 0; height: 22px; width: 50%; border-top: 3px solid #cfd5e2;
+}
+.va-hi li::before { right: 50%; }
+.va-hi li::after { left: 50%; border-left: 3px solid #cfd5e2; }
+.va-hi li:only-child::before, .va-hi li:only-child::after { border-top: 0; }
+.va-hi li:first-child::before, .va-hi li:last-child::after { border-top: 0; }
+.va-hi li:last-child::before { border-right: 3px solid #cfd5e2; border-top-right-radius: 8px; }
+.va-hi li:first-child::after { border-top-left-radius: 8px; }
+.va-hi > ul > li::before, .va-hi > ul > li::after { display: none; }
+.va-hi ul ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 22px; border-left: 3px solid #cfd5e2; }
+.va-hi-node { border-radius: 12px; padding: 8px 14px; text-align: center; max-width: 170px; font-weight: 600; }
+.va-hi-d0 { background: var(--c); color: #fff; font-size: 1.1rem; font-weight: 800; padding: 12px 18px; }
+.va-hi-d1 { background: var(--c); color: #fff; }
+.va-hi-d2, .va-hi-d3 { background: #fff; border: 2px solid var(--c); font-size: 0.9rem; font-weight: 500; }
+
+/* Neden-sonuç */
+.va-ce { display: grid; grid-template-columns: 1fr auto minmax(160px, 0.8fr) auto 1fr; align-items: center; gap: 12px; }
+.va-ce-label { font-weight: 800; margin-bottom: 8px; }
+.va-ce-col { display: grid; gap: 8px; }
+.va-ce-item { padding: 10px 14px; border-radius: 12px; font-size: 0.95rem; }
+.va-ce-causes .va-ce-item { background: #fff4e6; border-left: 5px solid #E17055; }
+.va-ce-effects .va-ce-item { background: #e8f4ff; border-left: 5px solid #0984E3; }
+.va-ce-arrow { font-size: 2rem; color: #b5bccb; }
+.va-ce-center {
+  background: #2D3436; color: #fff; font-weight: 800; text-align: center;
+  padding: 22px 16px; border-radius: 18px; font-size: 1.05rem;
+}
+
+/* Artılar & eksiler */
+.va-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.va-pc-side { border-radius: 16px; padding: 14px 18px; }
+.va-pc-pros { background: #eafaf0; border: 2px solid #2E9E5B; }
+.va-pc-cons { background: #fdecef; border: 2px solid #D63384; }
+.va-pc-head { font-weight: 800; font-size: 1.1rem; margin-bottom: 8px; }
+.va-pc-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.va-pc-side li { display: flex; gap: 10px; }
+.va-pc-pros li span { color: #2E9E5B; font-weight: 800; }
+.va-pc-cons li span { color: #D63384; font-weight: 800; }
+
+/* Sayılar */
+.va-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.va-stat { border-radius: 18px; padding: 18px; text-align: center; background: #fff; border: 2px solid var(--c); }
+.va-stat-icon { font-size: 1.8rem; }
+.va-stat-value { font-size: 2.1rem; font-weight: 900; color: var(--c); line-height: 1.1; margin: 4px 0; }
+.va-stat-label { color: var(--muted); font-size: 0.95rem; }
+
+/* Kod örnekleri */
+.va-code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+.va-code {
+  margin: 0; border-radius: 16px; overflow: hidden; background: #1e2233;
+  border-top: 4px solid var(--c); display: flex; flex-direction: column; min-width: 0;
+}
+.va-code-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; background: #262b40; color: #fff;
+}
+.va-code-title { font-weight: 700; }
+.va-code-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.va-code-lang {
+  font: 700 0.7rem/1 ui-monospace, Consolas, monospace; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--c); background: rgba(255, 255, 255, 0.08); padding: 4px 7px; border-radius: 6px;
+  filter: brightness(1.5);
+}
+.va-copy {
+  font: 600 0.75rem system-ui, sans-serif; color: #cfd5e6; background: rgba(255, 255, 255, 0.08);
+  border: 0; border-radius: 6px; padding: 5px 9px; cursor: pointer;
+}
+.va-copy:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.va-code-pre {
+  margin: 0; padding: 14px 16px; overflow-x: auto; flex: 1;
+  font: 0.86rem/1.55 ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  color: #e6e9f2; tab-size: 2;
+}
+.va-code-note { padding: 10px 14px; font-size: 0.88rem; color: #cfd5e6; background: #232839; border-top: 1px solid #2f3550; }
+.tk-k { color: #c792ea; font-weight: 600; }
+.tk-s { color: #c3e88d; }
+.tk-c { color: #7f8aa8; font-style: italic; }
+.tk-n { color: #f78c6c; }
+.tk-f { color: #82aaff; }
+.tk-t { color: #ff7a93; }
+@media (max-width: 720px) { .va-code-grid { grid-template-columns: 1fr; } }
+@media print { .va-copy { display: none; } .va-code { break-inside: avoid; } }
+
+/* Kavram anlatımı */
+.va-ex-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.va-ex-index a {
+  text-decoration: none; color: var(--c); font-weight: 700; font-size: 0.9rem;
+  border: 2px solid var(--c); border-radius: 999px; padding: 5px 12px; background: #fff;
+}
+.va-ex-index a:hover { background: var(--c); color: #fff; }
+.va-ex-list { display: flex; flex-direction: column; gap: 22px; margin-top: 16px; }
+.va-ex {
+  border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 18px;
+  padding: 20px 22px; background: #fff; scroll-margin-top: 16px;
+}
+.va-ex-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.va-ex-emoji {
+  font-size: 2rem; width: 58px; height: 58px; flex: none; display: grid; place-items: center;
+  border-radius: 16px; background: #f4f5fb;
+}
+.va-ex-head h3 { margin: 0; font-size: 1.4rem; color: var(--c); }
+.va-ex-head p { margin: 2px 0 0; color: var(--muted); font-size: 1rem; }
+.va-ex-text { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.va-ex-box { border-radius: 14px; padding: 12px 14px; background: #f7f8fc; }
+.va-ex-box p { margin: 0; line-height: 1.5; }
+.va-ex-label { font-weight: 800; font-size: 0.82rem; margin-bottom: 4px; color: #3b4252; }
+.va-ex-analogy { background: #fff8e6; }
+.va-ex-tip { background: #eef6ff; }
+.va-ex > .va-code-grid { margin-top: 16px; }
+
+/* Canlandırma oynatıcısı */
+.va-anim { margin-top: 16px; border: 1px solid #dfe3ee; border-radius: 16px; overflow: hidden; background: #fff; }
+.va-anim-head {
+  padding: 9px 16px; font-weight: 800; font-size: 0.9rem; background: #f4f5fb; border-bottom: 1px solid #e6e9f2;
+}
+.va-anim-head span { font-weight: 500; color: var(--muted); margin-left: 6px; }
+.va-anim-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.va-anim-body.no-code { grid-template-columns: 1fr; }
+.va-anim-code { background: #1e2233; color: #e6e9f2; min-width: 0; display: flex; flex-direction: column; }
+.va-anim-code-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 14px; background: #262b40; color: #cfd5e6; font-size: 0.82rem; font-weight: 700;
+}
+.va-anim-lines { padding: 10px 0; overflow-x: auto; font: 0.82rem/1.65 ui-monospace, "Cascadia Code", Consolas, monospace; flex: 1; }
+.va-ln { display: flex; border-left: 3px solid transparent; transition: background 0.35s, border-color 0.35s; padding-right: 12px; }
+.va-ln.hl { background: rgba(130, 170, 255, 0.2); border-left-color: #82aaff; }
+.va-ln-no { width: 2.6em; flex: none; text-align: right; padding-right: 1em; color: #56607a; user-select: none; }
+.va-ln.hl .va-ln-no { color: #82aaff; }
+/* Uzun satırlar gizlenmesin diye alta sarılır (satır numarası hizası korunur). */
+.va-ln-code { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.va-anim-side { padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #f8f9fd; min-width: 0; }
+
+.va-stage {
+  position: relative; border-radius: 12px; border: 1px dashed #d5dae8;
+  background: radial-gradient(circle, #e3e7f2 1px, transparent 1px) 0 0 / 18px 18px, #fbfcff;
+}
+.va-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.va-edge { stroke: #c3c9db; stroke-width: 2.5; }
+.va-edge-x { stroke-dasharray: 5 5; }
+.va-anode {
+  position: absolute; transform: translate(-50%, -50%); z-index: 2; text-align: center;
+  background: #fff; border: 2px solid #cdd3e3; border-radius: 12px; padding: 6px 10px;
+  font-weight: 700; font-size: 0.82rem; line-height: 1.25; max-width: 150px; width: max-content;
+  transition: opacity 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+}
+.va-anode .va-emoji { margin-right: 4px; }
+.va-anode.active {
+  border-color: var(--c); transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent), 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+.va-anode.dim { opacity: 0.3; }
+.va-anode.va-hit { animation: va-hit 0.45s ease; }
+@keyframes va-hit { 50% { transform: translate(-50%, -50%) scale(1.2); } }
+.va-anote {
+  position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: var(--c); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 6px; white-space: nowrap; z-index: 3; animation: va-pop 0.35s ease;
+}
+.va-anote[hidden] { display: none; }
+@keyframes va-pop { from { opacity: 0; transform: translateX(-50%) translateY(-4px); } }
+.va-packet {
+  position: absolute; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; white-space: nowrap;
+  background: #ffb703; color: #1f2430; font: 700 0.74rem ui-monospace, Consolas, monospace;
+  padding: 4px 10px; border-radius: 999px; box-shadow: 0 4px 14px rgba(255, 150, 0, 0.45);
+  transition: opacity 0.28s, transform 0.28s;
+}
+.va-packet.arrived { opacity: 0; transform: translate(-50%, -50%) scale(1.7); }
+
+.va-state { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.va-state-title { font-weight: 800; font-size: 0.82rem; color: #3b4252; }
+.va-chip {
+  font: 0.82rem ui-monospace, Consolas, monospace; background: #fff; border: 1px solid #d5dae8;
+  border-radius: 8px; padding: 4px 10px;
+}
+.va-chip b { color: var(--c); }
+.va-screen { border: 1px solid #d5dae8; border-radius: 10px; overflow: hidden; background: #fff; }
+.va-screen-bar { display: flex; align-items: center; gap: 5px; padding: 5px 10px; background: #eef0f6; font-size: 0.72rem; color: #6b7385; font-weight: 700; }
+.va-screen-bar i { width: 8px; height: 8px; border-radius: 50%; background: #cfd4e1; display: inline-block; }
+.va-screen-bar span { margin-left: 6px; }
+.va-screen-body { padding: 10px 12px; min-height: 1.5em; white-space: pre-line; font-size: 0.95rem; }
+.va-flash { animation: va-flash 0.9s ease; }
+@keyframes va-flash { 0%, 40% { background: #fff1b8; box-shadow: 0 0 0 3px #ffd166; } }
+
+.va-narration {
+  display: flex; gap: 12px; align-items: center; padding: 12px 16px; min-height: 3.4em;
+  border-top: 1px solid #eceff6; font-size: 1.02rem; background: #fff;
+}
+.va-step-no { flex: none; background: var(--c); color: #fff; border-radius: 999px; padding: 3px 10px; font-weight: 800; font-size: 0.8rem; }
+.va-say { animation: va-pop2 0.35s ease; }
+@keyframes va-pop2 { from { opacity: 0.2; } }
+.va-controls {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 10px 16px; background: #fafbfe; border-top: 1px solid #eceff6;
+}
+.va-controls button { border: 0; background: #eceff7; border-radius: 8px; padding: 6px 12px; font: 600 0.85rem system-ui, sans-serif; cursor: pointer; color: #2d3436; }
+.va-controls button:hover { background: #e0e4f0; }
+.va-controls .va-play { background: var(--c); color: #fff; min-width: 96px; }
+.va-dots { display: flex; gap: 7px; margin-left: auto; }
+.va-controls .va-dot { width: 11px; height: 11px; padding: 0; border-radius: 50%; background: #d5d9e6; transition: transform 0.2s, background 0.2s; }
+.va-controls .va-dot.done { background: color-mix(in srgb, var(--c) 45%, #fff); }
+.va-controls .va-dot.on { background: var(--c); transform: scale(1.35); }
+@media (max-width: 820px) { .va-anim-body { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .va-anode, .va-ln, .va-packet, .va-controls .va-dot { transition: none; }
+  .va-anode.va-hit, .va-flash, .va-anote, .va-say { animation: none; }
+}
+@media print { .va-controls { display: none; } .va-ex { break-inside: avoid; } }
+
+/* Anahtar kavramlar */
+.va-concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.va-concept { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #fafbff; border-top: 4px solid var(--c); }
+.va-concept-icon { font-size: 1.8rem; flex: none; }
+.va-concept-term { font-weight: 800; color: var(--c); }
+.va-concept-def { color: var(--muted); font-size: 0.93rem; }
+
+/* Akılda kalsın */
+.va-takeaway {
+  display: flex; gap: 16px; align-items: center; padding: 20px 24px; border-radius: 20px;
+  background: #fff8e1; border: 2px dashed #E0A100; font-size: 1.15rem; font-weight: 600;
+}
+.va-takeaway > div { font-size: 2.2rem; }
+.va-error { color: #c0392b; }
+
+/* Dar ekranlar */
+@media (max-width: 720px) {
+  .va-hero { flex-direction: column; text-align: center; }
+  .va-proc { flex-direction: column; align-items: stretch; gap: 22px; }
+  .va-proc-step { min-width: 0; }
+  .va-proc-arrow { transform: rotate(90deg); }
+  .va-ce { grid-template-columns: 1fr; }
+  .va-ce-arrow { transform: rotate(90deg); justify-self: center; }
+  .va-pc { grid-template-columns: 1fr; }
+}
+
+/* Yazdırma / PDF */
+@media print {
+  .va-card, .va-hero, .va-takeaway { box-shadow: none; break-inside: avoid; }
+  .va-hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .va-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="va-footer">VisualizeAnything ile oluşturuldu</div>
+<script>
+// VisualizeAnything çizim motoru.
+// Görselleştirme JSON'unu (bkz. prompts/visualize-system.md) HTML/SVG'ye çevirir.
+// Hem web arayüzünde hem de dışa aktarılan tek parça HTML dosyalarında
+// aynı kod çalışır: window.VisualizeAnything.render(spec, hedefElement)
+(function () {
+  "use strict";
+
+  const PALETTE = ["#6C5CE7", "#00A8A8", "#E17055", "#0984E3", "#D63384", "#2E9E5B", "#E0A100", "#8E5A3C"];
+  const color = (i) => PALETTE[i % PALETTE.length];
+
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const emo = (e) => (e ? `<span class="va-emoji" aria-hidden="true">${esc(e)}</span>` : "");
+
+  // ---------- Görsel türleri ----------
+
+  function mindmap(d) {
+    const n = d.branches.length;
+    const totalChildren = d.branches.reduce((a, b) => a + b.children.length, 0);
+    // Genişlik sabit (kartın genişliğine sığsın); yaprak çoksa yükseklik artar.
+    const k = totalChildren > 16 ? 1.3 : totalChildren > 10 ? 1.15 : 1;
+    const W = 1000, H = 700 * k, cx = W / 2, cy = H / 2;
+    const r1 = { x: 230, y: 165 * k };
+    const r2 = { x: 375, y: 280 * k };
+    const pos = (x, y) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
+
+    // Kutu boyutlarını yazı uzunluğundan kabaca tahmin et (çakışma kontrolü için).
+    const box = (text, perChar, pad, maxW, h) => {
+      const w = Math.min(maxW, String(text).length * perChar + pad);
+      return { w, h: String(text).length * perChar + pad > maxW ? h * 1.6 : h };
+    };
+
+    const center = { x: cx, y: cy, ...box(d.center, 9, 50, 210, 56), fixed: true };
+    const branches = d.branches.map((b, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      return { b, i, a, x: cx + r1.x * Math.cos(a), y: cy + r1.y * Math.sin(a), ...box(b.label, 9, 64, 190, 38), fixed: true };
+    });
+    const leaves = [];
+    branches.forEach((br) => {
+      const m = br.b.children.length;
+      // Az yapraklı dallar dar, çok yapraklı dallar geniş açıyla yayılır.
+      const spread = Math.min(((2 * Math.PI) / n) * 0.8, 0.32 * (m - 1), 1.2);
+      br.b.children.forEach((child, j) => {
+        const ca = m === 1 ? br.a : br.a + spread * (j / (m - 1) - 0.5);
+        const push = m > 2 && j % 2 === 1 ? 1.08 : 1; // komşu yapraklar çakışmasın diye zikzak
+        leaves.push({ text: child, br, x: cx + r2.x * Math.cos(ca), y: cy + r2.y * push * Math.sin(ca), ...box(child, 7.5, 30, 150, 34) });
+      });
+    });
+
+    // Basit itme: üst üste binen kutuları, en az örtüşen eksende birbirinden uzaklaştır.
+    const all = [center, ...branches, ...leaves];
+    for (let iter = 0; iter < 60; iter++) {
+      let moved = false;
+      for (let p = 0; p < all.length; p++) {
+        for (let q = p + 1; q < all.length; q++) {
+          const A = all[p], B = all[q];
+          if (A.fixed && B.fixed) continue;
+          const ox = (A.w + B.w) / 2 + 8 - Math.abs(A.x - B.x);
+          const oy = (A.h + B.h) / 2 + 6 - Math.abs(A.y - B.y);
+          if (ox <= 0 || oy <= 0) continue;
+          moved = true;
+          const share = A.fixed || B.fixed ? 1 : 0.5;
+          if (ox < oy) {
+            const dir = A.x < B.x ? -1 : 1;
+            if (!A.fixed) A.x += dir * ox * share;
+            if (!B.fixed) B.x -= dir * ox * share;
+          } else {
+            const dir = A.y < B.y ? -1 : 1;
+            if (!A.fixed) A.y += dir * oy * share;
+            if (!B.fixed) B.y -= dir * oy * share;
+          }
+        }
+      }
+      for (const L of leaves) {
+        L.x = Math.max(L.w / 2 + 4, Math.min(W - L.w / 2 - 4, L.x));
+        L.y = Math.max(L.h / 2 + 4, Math.min(H - L.h / 2 - 4, L.y));
+      }
+      if (!moved) break;
+    }
+
+    let lines = "", nodes = "";
+    nodes += `<div class="va-mm-node va-mm-center" style="${pos(cx, cy)}">${esc(d.center)}</div>`;
+    branches.forEach(({ b, i, a, x: bx, y: by }) => {
+      const c = color(i);
+      lines += `<path d="M${cx},${cy} Q${(cx + bx) / 2 + 20 * Math.sin(a)},${(cy + by) / 2 - 20 * Math.cos(a)} ${bx},${by}" stroke="${c}" stroke-width="${5 * k}" fill="none" stroke-linecap="round"/>`;
+      nodes += `<div class="va-mm-node va-mm-branch" style="${pos(bx, by)};--c:${c}">${emo(b.emoji)}${esc(b.label)}</div>`;
+    });
+    leaves.forEach(({ text, br, x, y }) => {
+      const c = color(br.i);
+      lines += `<path d="M${br.x},${br.y} L${x},${y}" stroke="${c}" stroke-width="${2.5 * k}" stroke-opacity=".55" fill="none"/>`;
+      nodes += `<div class="va-mm-node va-mm-leaf" style="${pos(x, y)};--c:${c}">${esc(text)}</div>`;
+    });
+
+    return `<div class="va-scroll"><div class="va-mm" style="aspect-ratio:${W}/${H}">
+      <svg class="va-mm-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}</div></div>`;
+  }
+
+  function timeline(d) {
+    return `<ol class="va-tl">${d.events
+      .map(
+        (e, i) => `<li class="va-tl-item" style="--c:${color(i)}">
+          <div class="va-tl-dot">${e.emoji ? esc(e.emoji) : ""}</div>
+          <div class="va-tl-card"><div class="va-tl-date">${esc(e.date)}</div>
+          <div class="va-tl-title">${esc(e.title)}</div>${e.description ? `<p>${esc(e.description)}</p>` : ""}</div></li>`
+      )
+      .join("")}</ol>`;
+  }
+
+  function process(d) {
+    return `<div class="va-scroll"><div class="va-proc">${d.steps
+      .map(
+        (s, i) => `${i ? '<div class="va-proc-arrow" aria-hidden="true">➜</div>' : ""}
+        <div class="va-proc-step" style="--c:${color(i)}"><div class="va-proc-num">${i + 1}</div>
+        <div class="va-proc-icon">${esc(s.emoji)}</div><div class="va-proc-title">${esc(s.title)}</div>
+        ${s.description ? `<p>${esc(s.description)}</p>` : ""}</div>`
+      )
+      .join("")}</div></div>`;
+  }
+
+  function cycle(d) {
+    const n = d.steps.length, S = 800, c = S / 2, R = 285;
+    const ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    const gap = Math.min(0.42, (Math.PI / n) * 0.55);
+    let arcs = "", nodes = "";
+    d.steps.forEach((s, i) => {
+      const a1 = ang(i) + gap, a2 = ang(i + 1) - gap;
+      const p = (a) => `${(c + R * Math.cos(a)).toFixed(1)},${(c + R * Math.sin(a)).toFixed(1)}`;
+      arcs += `<path d="M${p(a1)} A${R},${R} 0 0 1 ${p(a2)}" stroke="${color(i)}" stroke-width="7" fill="none" marker-end="url(#va-arrow-${i % PALETTE.length})"/>`;
+      const x = c + R * Math.cos(ang(i)), y = c + R * Math.sin(ang(i));
+      nodes += `<div class="va-cy-node" style="left:${(x / S) * 100}%;top:${(y / S) * 100}%;--c:${color(i)}">
+        <div class="va-cy-icon">${esc(s.emoji) || i + 1}</div><div class="va-cy-title">${esc(s.title)}</div>
+        ${s.description ? `<p>${esc(s.description)}</p>` : ""}</div>`;
+    });
+    const markers = PALETTE.map(
+      (col, i) => `<marker id="va-arrow-${i}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${col}"/></marker>`
+    ).join("");
+    return `<div class="va-scroll"><div class="va-cy">
+      <svg viewBox="0 0 ${S} ${S}" aria-hidden="true"><defs>${markers}</defs>${arcs}</svg>
+      <div class="va-cy-center" aria-hidden="true">🔄</div>${nodes}</div></div>`;
+  }
+
+  function comparison(d) {
+    return `<div class="va-cmp" style="--cols:${d.columns.length}">${d.columns
+      .map(
+        (col, i) => `<div class="va-cmp-col" style="--c:${color(i)}">
+        <div class="va-cmp-head">${emo(col.emoji)}<span>${esc(col.title)}</span></div>
+        <ul>${col.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
+      )
+      .join("")}</div>`;
+  }
+
+  function hierarchy(d) {
+    const node = (n, depth, i) => {
+      const c = depth === 0 ? "#2D3436" : color(i);
+      const kids = n.children && n.children.length
+        ? `<ul>${n.children.map((ch, j) => node(ch, depth + 1, depth === 0 ? j : i)).join("")}</ul>` : "";
+      return `<li><div class="va-hi-node va-hi-d${Math.min(depth, 3)}" style="--c:${c}">${emo(n.emoji)}${esc(n.label)}</div>${kids}</li>`;
+    };
+    return `<div class="va-scroll"><div class="va-hi"><ul>${node(d.root, 0, 0)}</ul></div></div>`;
+  }
+
+  function causeEffect(d) {
+    const list = (items, cls) => `<div class="va-ce-col ${cls}">${items.map((x) => `<div class="va-ce-item">${esc(x)}</div>`).join("")}</div>`;
+    return `<div class="va-ce">
+      <div><div class="va-ce-label">🔍 Nedenler</div>${list(d.causes, "va-ce-causes")}</div>
+      <div class="va-ce-arrow" aria-hidden="true">➜</div>
+      <div class="va-ce-center">${esc(d.center)}</div>
+      <div class="va-ce-arrow" aria-hidden="true">➜</div>
+      <div><div class="va-ce-label">💥 Sonuçlar</div>${list(d.effects, "va-ce-effects")}</div></div>`;
+  }
+
+  function prosCons(d) {
+    const side = (title, icon, items, cls) =>
+      `<div class="va-pc-side ${cls}"><div class="va-pc-head">${title}</div><ul>${items
+        .map((x) => `<li><span aria-hidden="true">${icon}</span>${esc(x)}</li>`)
+        .join("")}</ul></div>`;
+    return `<div class="va-pc">${side("👍 Artılar", "✔", d.pros, "va-pc-pros")}${side("👎 Eksiler", "✖", d.cons, "va-pc-cons")}</div>`;
+  }
+
+  function stats(d) {
+    return `<div class="va-stats">${d.items
+      .map(
+        (s, i) => `<div class="va-stat" style="--c:${color(i)}">${s.emoji ? `<div class="va-stat-icon">${esc(s.emoji)}</div>` : ""}
+        <div class="va-stat-value">${esc(s.value)}</div><div class="va-stat-label">${esc(s.label)}</div></div>`
+      )
+      .join("")}</div>`;
+  }
+
+  // ---------- Kod örnekleri ----------
+
+  // Bağımlılıksız, basit bir sözdizimi renklendirici. Kusursuz değil ama
+  // JS/JSX/TS, Python, Java, SQL gibi dillerde okunabilirliği belirgin artırır.
+  const KEYWORDS = new Set((
+    "const let var function return if else for while do switch case break continue import from export default new " +
+    "class extends async await try catch finally throw typeof instanceof null undefined true false this super yield " +
+    "interface type enum implements public private protected static void def lambda pass None True False and or not " +
+    "in of is elif with as select insert update delete where join on group by order create table values into set"
+  ).split(" "));
+  const HASH_COMMENT_LANGS = new Set(["python", "py", "bash", "sh", "shell", "ruby", "rb", "yaml", "yml", "r"]);
+
+  function highlight(code, lang) {
+    const hashComments = HASH_COMMENT_LANGS.has(lang);
+    const sqlLike = lang === "sql";
+    const re = new RegExp(
+      [
+        "(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/" + (hashComments ? "|#[^\\n]*" : "") + (sqlLike ? "|--[^\\n]*" : "") + ")", // 1 yorum
+        "(\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*'|`(?:\\\\.|[^`\\\\])*`)", // 2 metin
+        "(<\\/?[A-Za-z][\\w.]*)", // 3 JSX/HTML etiketi
+        "\\b(\\d+(?:\\.\\d+)?)\\b", // 4 sayı
+        "\\b([A-Za-z_$][\\w$]*)(?=\\s*\\()", // 5 fonksiyon çağrısı
+        "\\b([A-Za-z_$][\\w$]*)\\b", // 6 kelime (anahtar kelime olabilir)
+      ].join("|"),
+      "g"
+    );
+    let out = "", last = 0, m;
+    while ((m = re.exec(code))) {
+      out += esc(code.slice(last, m.index));
+      const t = esc(m[0]);
+      if (m[1]) out += `<span class="tk-c">${t}</span>`;
+      else if (m[2]) out += `<span class="tk-s">${t}</span>`;
+      else if (m[3]) out += `<span class="tk-t">${t}</span>`;
+      else if (m[4]) out += `<span class="tk-n">${t}</span>`;
+      else if (m[5]) out += KEYWORDS.has(sqlLike ? m[5].toLowerCase() : m[5]) ? `<span class="tk-k">${t}</span>` : `<span class="tk-f">${t}</span>`;
+      else if (m[6] && KEYWORDS.has(sqlLike ? m[6].toLowerCase() : m[6])) out += `<span class="tk-k">${t}</span>`;
+      else out += t;
+      last = re.lastIndex;
+    }
+    return out + esc(code.slice(last));
+  }
+
+  function code(d) {
+    return `<div class="va-code-grid">${d.snippets
+      .map(
+        (s, i) => `<figure class="va-code" style="--c:${color(i)}">
+        <figcaption class="va-code-head"><span class="va-code-title">${emo(s.emoji)}${esc(s.title)}</span>
+          <span class="va-code-tools">${s.language ? `<span class="va-code-lang">${esc(s.language)}</span>` : ""}
+          <button type="button" class="va-copy" title="Kodu kopyala">Kopyala</button></span></figcaption>
+        <pre class="va-code-pre"><code>${highlight(s.code, s.language)}</code></pre>
+        ${s.note ? `<div class="va-code-note">💡 ${esc(s.note)}</div>` : ""}</figure>`
+      )
+      .join("")}</div>`;
+  }
+
+  // Kopyala butonları (web arayüzünde ve dışa aktarılan HTML'de çalışır)
+  function attachCopy(target) {
+    if (target.__vaCopy) return;
+    target.__vaCopy = true;
+    target.addEventListener("click", async (e) => {
+      const btn = e.target.closest && e.target.closest(".va-copy");
+      if (!btn) return;
+      const text = btn.closest(".va-code").querySelector("code").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Kopyalandı ✓";
+      } catch {
+        btn.textContent = "Kopyalanamadı";
+      }
+      setTimeout(() => (btn.textContent = "Kopyala"), 1500);
+    });
+  }
+
+  // ---------- Kavram anlatımı ve canlandırma ----------
+
+  let animQueue = []; // render sırasında doldurulur; DOM hazır olunca oynatıcılar başlatılır
+  let controllers = [];
+  let exSeq = 0;
+
+  // Düğümlerin sahnedeki yerini (yüzde olarak) ve aralarındaki çizgileri hesaplar.
+  function layoutAnim(a) {
+    const n = a.nodes.length;
+    const pos = {};
+    let edges = [];
+    let height;
+    if (a.layout === "tree") {
+      const ids = new Set(a.nodes.map((x) => x.id));
+      const kids = {};
+      a.nodes.forEach((x) => {
+        if (x.parent && ids.has(x.parent)) (kids[x.parent] = kids[x.parent] || []).push(x.id);
+      });
+      const depth = {}, slotX = {}, seen = new Set();
+      let slot = 0, maxDepth = 0;
+      const visit = (id, d) => {
+        if (seen.has(id)) return;
+        seen.add(id);
+        depth[id] = d;
+        maxDepth = Math.max(maxDepth, d);
+        const c = (kids[id] || []).filter((k) => !seen.has(k));
+        if (!c.length) { slotX[id] = slot++; return; }
+        c.forEach((k) => visit(k, d + 1));
+        const xs = c.map((k) => slotX[k]).filter((v) => v !== undefined);
+        slotX[id] = xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : slot++;
+      };
+      a.nodes.filter((x) => !x.parent || !ids.has(x.parent)).forEach((x) => visit(x.id, 0));
+      a.nodes.forEach((x) => visit(x.id, 0)); // döngülü ebeveyn zincirlerine karşı
+      const L = Math.max(slot, 1);
+      a.nodes.forEach((x) => {
+        pos[x.id] = { x: 10 + ((slotX[x.id] + 0.5) / L) * 80, y: maxDepth ? 13 + (depth[x.id] / maxDepth) * 74 : 50 };
+      });
+      edges = a.nodes.filter((x) => x.parent && ids.has(x.parent)).map((x) => ({ from: x.parent, to: x.id }));
+      height = 140 + maxDepth * 85;
+    } else if (a.layout === "circle") {
+      a.nodes.forEach((x, i) => {
+        const t = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        pos[x.id] = { x: 50 + 34 * Math.cos(t), y: 50 + 37 * Math.sin(t) };
+      });
+      edges = n > 1 ? a.nodes.map((x, i) => ({ from: x.id, to: a.nodes[(i + 1) % n].id })) : [];
+      height = 330;
+    } else {
+      a.nodes.forEach((x, i) => (pos[x.id] = { x: 10 + ((i + 0.5) / n) * 80, y: 50 }));
+      if (a.layout === "row") edges = a.nodes.slice(1).map((x, i) => ({ from: a.nodes[i].id, to: x.id }));
+      height = a.layout === "free" ? 290 : 170;
+    }
+    // Model düğümün yerini kendisi verdiyse onu kullan.
+    a.nodes.forEach((x) => {
+      if (typeof x.x === "number" && typeof x.y === "number") pos[x.id] = { x: x.x, y: x.y };
+    });
+    // Serbest yerleşimde bağlantılar asıl çizgilerdir; diğerlerinde ek bağlantılar kesikli çizilir.
+    return { pos, edges: edges.concat(a.links.map((l) => ({ ...l, extra: a.layout !== "free" }))), height };
+  }
+
+  function animHtml(a, codeObj) {
+    const L = layoutAnim(a);
+    const id = animQueue.push({ a, pos: L.pos }) - 1;
+    const lines = codeObj
+      ? codeObj.code
+          .split("\n")
+          .map((ln, i) => `<div class="va-ln" data-ln="${i + 1}"><span class="va-ln-no">${i + 1}</span><span class="va-ln-code">${highlight(ln, codeObj.language) || " "}</span></div>`)
+          .join("")
+      : "";
+    const edges = L.edges
+      .map((e) => {
+        const p = L.pos[e.from], q = L.pos[e.to];
+        return p && q
+          ? `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" class="va-edge${e.extra ? " va-edge-x" : ""}" vector-effect="non-scaling-stroke"/>`
+          : "";
+      })
+      .join("");
+    const nodes = a.nodes
+      .map((x) => `<div class="va-anode" data-id="${esc(x.id)}" style="left:${L.pos[x.id].x}%;top:${L.pos[x.id].y}%">${emo(x.emoji)}${esc(x.label || x.id)}<span class="va-anote" hidden></span></div>`)
+      .join("");
+    const stateKeys = Object.keys(a.state);
+    const hasScreen = a.steps.some((s) => s.screen);
+    const dots = a.steps.map((s, i) => `<button type="button" class="va-dot" data-step="${i}" title="Adım ${i + 1}"></button>`).join("");
+
+    return `<div class="va-anim" data-anim="${id}">
+      <div class="va-anim-head">🎬 Canlandırma <span>${codeObj ? "Kod çalışırken neler oluyor?" : "Adım adım neler oluyor?"}</span></div>
+      <div class="va-anim-body${codeObj ? "" : " no-code"}">
+        ${codeObj ? `<div class="va-anim-code"><div class="va-anim-code-head"><span>📄 Kod</span>${codeObj.language ? `<span class="va-code-lang">${esc(codeObj.language)}</span>` : ""}</div><div class="va-anim-lines">${lines}</div></div>` : ""}
+        <div class="va-anim-side">
+          <div class="va-stage" style="height:${L.height}px">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${edges}</svg>${nodes}
+          </div>
+          ${stateKeys.length ? `<div class="va-state"><span class="va-state-title">🧠 State</span>${stateKeys.map((k) => `<span class="va-chip" data-key="${esc(k)}">${esc(k)} = <b></b></span>`).join("")}</div>` : ""}
+          ${hasScreen ? `<div class="va-screen"><div class="va-screen-bar"><i></i><i></i><i></i><span>Ekranda</span></div><div class="va-screen-body"></div></div>` : ""}
+        </div>
+      </div>
+      <div class="va-narration"><span class="va-step-no"></span><span class="va-say" aria-live="polite"></span></div>
+      <div class="va-controls">
+        <button type="button" data-act="restart" title="Baştan oynat">↺</button>
+        <button type="button" data-act="prev">‹ Geri</button>
+        <button type="button" data-act="toggle" class="va-play">▶ Oynat</button>
+        <button type="button" data-act="next">İleri ›</button>
+        <div class="va-dots">${dots}</div>
+      </div>
+    </div>`;
+  }
+
+  // Bir canlandırmayı oynatır: adımları sırayla gösterir, veri paketlerini uçurur.
+  function initAnim(el, data) {
+    const { a, pos } = data;
+    const steps = a.steps, N = steps.length;
+    const stage = el.querySelector(".va-stage");
+    const nodeEls = {};
+    el.querySelectorAll(".va-anode").forEach((x) => (nodeEls[x.dataset.id] = x));
+    const chips = Array.from(el.querySelectorAll(".va-chip"));
+    const lineEls = Array.from(el.querySelectorAll(".va-ln"));
+    const dotEls = Array.from(el.querySelectorAll(".va-dot"));
+    const sayEl = el.querySelector(".va-say"), stepNo = el.querySelector(".va-step-no");
+    const screen = el.querySelector(".va-screen-body");
+    const playBtn = el.querySelector('[data-act="toggle"]');
+    const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let cur = 0, playing = false, playTok = 0, moveTok = 0;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const pulse = (node, cls) => {
+      node.classList.remove(cls);
+      void node.offsetWidth; // animasyonu yeniden başlatmak için
+      node.classList.add(cls);
+    };
+    const label = () => (playing ? "⏸ Durdur" : cur >= N - 1 ? "↺ Tekrar" : "▶ Oynat");
+
+    function show(k) {
+      cur = k;
+      const s = steps[k];
+      sayEl.textContent = s.say;
+      stepNo.textContent = `${k + 1}/${N}`;
+      dotEls.forEach((d, j) => {
+        d.classList.toggle("on", j === k);
+        d.classList.toggle("done", j < k);
+      });
+      lineEls.forEach((l) => l.classList.toggle("hl", s.lines.includes(+l.dataset.ln)));
+      Object.keys(nodeEls).forEach((id) => {
+        const x = nodeEls[id];
+        x.classList.toggle("active", s.active.includes(id));
+        x.classList.toggle("dim", s.dim.includes(id));
+        const note = x.querySelector(".va-anote");
+        note.textContent = s.notes[id] || "";
+        note.hidden = !s.notes[id];
+      });
+      const st = Object.assign({}, a.state);
+      for (let j = 0; j <= k; j++) Object.assign(st, steps[j].set);
+      chips.forEach((c) => {
+        const key = c.dataset.key;
+        c.querySelector("b").textContent = st[key];
+        if (key in s.set) pulse(c, "va-flash");
+      });
+      if (screen) {
+        let txt = "";
+        for (let j = k; j >= 0; j--) if (steps[j].screen) { txt = steps[j].screen; break; }
+        if (screen.textContent !== txt) {
+          screen.textContent = txt;
+          pulse(screen.parentElement, "va-flash");
+        }
+      }
+      playBtn.textContent = label();
+    }
+
+    function fly(m, tok) {
+      return new Promise((res) => {
+        const p = pos[m.from], q = pos[m.to];
+        if (reduce || !p || !q || tok !== moveTok || !Element.prototype.animate) return res();
+        const pk = document.createElement("div");
+        pk.className = "va-packet";
+        pk.textContent = m.label || "●";
+        pk.style.left = p.x + "%";
+        pk.style.top = p.y + "%";
+        stage.appendChild(pk);
+        const DURATION = 1100;
+        const an = pk.animate(
+          [{ left: p.x + "%", top: p.y + "%" }, { left: q.x + "%", top: q.y + "%" }],
+          { duration: DURATION, easing: "ease-in-out", fill: "forwards" }
+        );
+        let finished = false, arrived = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(guard);
+          pk.remove();
+          res();
+        };
+        const arrive = () => {
+          if (arrived || finished) return;
+          arrived = true;
+          if (nodeEls[m.to]) pulse(nodeEls[m.to], "va-hit");
+          pk.classList.add("arrived");
+          setTimeout(done, 280);
+        };
+        an.onfinish = arrive;
+        an.oncancel = done;
+        // onfinish bazı ortamlarda (arka plan sekmesi, headless) gecikir ya da hiç gelmez.
+        const guard = setTimeout(arrive, DURATION + 400);
+      });
+    }
+
+    function clearPackets() {
+      stage.querySelectorAll(".va-packet").forEach((p) => {
+        p.getAnimations().forEach((x) => x.cancel());
+        p.remove();
+      });
+    }
+
+    async function goTo(k, animate) {
+      const tok = ++moveTok;
+      clearPackets();
+      show(k);
+      if (!animate) return;
+      for (const m of steps[k].move) {
+        if (tok !== moveTok) return;
+        await fly(m, tok);
+      }
+    }
+
+    function setPlaying(v) {
+      playing = v;
+      el.classList.toggle("playing", v);
+      playBtn.textContent = label();
+    }
+
+    async function play() {
+      const tok = ++playTok;
+      setPlaying(true);
+      if (cur >= N - 1) cur = -1;
+      while (tok === playTok && cur < N - 1) {
+        await goTo(cur + 1, true);
+        if (tok !== playTok) return;
+        await sleep(Math.min(4500, Math.max(1800, steps[cur].say.length * 55)));
+      }
+      if (tok === playTok) setPlaying(false);
+    }
+
+    function pause() {
+      playTok++;
+      setPlaying(false);
+    }
+
+    el.querySelector(".va-controls").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.step !== undefined) {
+        pause();
+        goTo(+b.dataset.step, true);
+        return;
+      }
+      const act = b.dataset.act;
+      if (act === "toggle") return playing ? pause() : play();
+      pause();
+      if (act === "next" && cur < N - 1) goTo(cur + 1, true);
+      if (act === "prev" && cur > 0) goTo(cur - 1, false);
+      if (act === "restart") { cur = -1; play(); }
+    });
+
+    show(0);
+
+    // Kart ekrana girdiğinde bir kez kendiliğinden oynat. IntersectionObserver
+    // bazı ortamlarda tetiklenmediği için kaydırma ve zamanlayıcıyla da kontrol edilir.
+    let autoDone = reduce;
+    let io = null, timer = null;
+    const cleanupAuto = () => {
+      if (io) io.disconnect();
+      clearInterval(timer);
+      window.removeEventListener("scroll", checkVisible);
+    };
+    const autoStart = () => {
+      if (autoDone) return;
+      autoDone = true;
+      cleanupAuto();
+      if (!playing && cur === 0) { cur = -1; play(); }
+    };
+    function checkVisible() {
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (r.height > 0 && visible >= Math.min(r.height, vh) * 0.45) autoStart();
+    }
+    if (!autoDone) {
+      if ("IntersectionObserver" in window) {
+        io = new IntersectionObserver((entries) => entries.some((x) => x.isIntersecting) && autoStart(), { threshold: 0.45 });
+        io.observe(el);
+      }
+      window.addEventListener("scroll", checkVisible, { passive: true });
+      timer = setInterval(checkVisible, 1000);
+    }
+    // Kullanıcı kendisi bir düğmeye basarsa otomatik başlatma iptal.
+    el.querySelector(".va-controls").addEventListener("click", () => { autoDone = true; cleanupAuto(); });
+
+    return {
+      stop() {
+        autoDone = true;
+        cleanupAuto();
+        pause();
+        moveTok++;
+        clearPackets();
+      },
+    };
+  }
+
+  function explainer(d) {
+    const ids = d.concepts.map(() => `va-ex-${exSeq++}`);
+    const index = d.concepts.length > 1
+      ? `<nav class="va-ex-index">${d.concepts.map((c, i) => `<a href="#${ids[i]}" style="--c:${color(i)}">${emo(c.emoji)}${esc(c.name)}</a>`).join("")}</nav>`
+      : "";
+    const box = (cls, labelText, text) => (text ? `<div class="va-ex-box ${cls}"><div class="va-ex-label">${labelText}</div><p>${esc(text)}</p></div>` : "");
+    const cards = d.concepts
+      .map((c, i) => {
+        const demo = c.animation
+          ? animHtml(c.animation, c.code)
+          : c.code
+            ? code({ snippets: [{ title: "Örnek", emoji: "📄", language: c.code.language, code: c.code.code, note: "" }] })
+            : "";
+        return `<article class="va-ex" id="${ids[i]}" style="--c:${color(i)}">
+          <header class="va-ex-head"><span class="va-ex-emoji">${esc(c.emoji) || "💡"}</span>
+            <div><h3>${esc(c.name)}</h3>${c.oneLiner ? `<p>${esc(c.oneLiner)}</p>` : ""}</div></header>
+          <div class="va-ex-text">
+            ${box("va-ex-what", "🧐 Nedir?", c.what)}
+            ${box("va-ex-analogy", "🏠 Günlük hayattan", c.analogy)}
+            ${box("va-ex-tip", "🎯 Dikkat", c.tip)}
+          </div>
+          ${demo}
+        </article>`;
+      })
+      .join("");
+    return index + `<div class="va-ex-list">${cards}</div>`;
+  }
+
+  const RENDERERS = { mindmap, timeline, process, cycle, comparison, hierarchy, causeEffect, prosCons, stats, code, explainer };
+  const TYPE_LABELS = {
+    mindmap: "Zihin Haritası", timeline: "Zaman Çizelgesi", process: "Süreç", cycle: "Döngü",
+    comparison: "Karşılaştırma", hierarchy: "Hiyerarşi", causeEffect: "Neden–Sonuç", prosCons: "Artılar & Eksiler", stats: "Sayılarla", code: "Kod Örnekleri", explainer: "Kavram Anlatımı",
+  };
+
+  // ---------- Sayfa ----------
+
+  function render(spec, target) {
+    const s = spec || {};
+    controllers.forEach((c) => c.stop());
+    controllers = [];
+    animQueue = [];
+    exSeq = 0;
+    const summary = (s.summary || [])
+      .map((p, i) => `<li style="--c:${color(i)}"><span class="va-sum-num">${i + 1}</span><span>${esc(p)}</span></li>`)
+      .join("");
+    const concepts = (s.keyConcepts || [])
+      .map(
+        (k, i) => `<div class="va-concept" style="--c:${color(i)}"><div class="va-concept-icon">${esc(k.emoji) || "🔑"}</div>
+        <div><div class="va-concept-term">${esc(k.term)}</div><div class="va-concept-def">${esc(k.definition)}</div></div></div>`
+      )
+      .join("");
+    const visuals = (s.visuals || [])
+      .map((v) => {
+        const fn = RENDERERS[v.type];
+        if (!fn) return "";
+        let body;
+        try { body = fn(v.data); } catch (e) { body = `<p class="va-error">Bu görsel çizilemedi.</p>`; }
+        return `<section class="va-card va-visual va-type-${v.type}">
+          <div class="va-visual-head"><span class="va-badge">${TYPE_LABELS[v.type]}</span><h2>${esc(v.title)}</h2></div>
+          ${v.caption ? `<p class="va-caption">${esc(v.caption)}</p>` : ""}${body}</section>`;
+      })
+      .join("");
+
+    target.innerHTML = `<article class="va-root">
+      <header class="va-hero"><div class="va-hero-emoji" aria-hidden="true">${esc(s.emoji || "✨")}</div>
+        <div><h1>${esc(s.title)}</h1>${s.tldr ? `<p class="va-tldr"><strong>Kısaca:</strong> ${esc(s.tldr)}</p>` : ""}</div></header>
+      ${summary ? `<section class="va-card"><h2 class="va-sec-title">📌 Ana Fikirler</h2><ol class="va-summary">${summary}</ol></section>` : ""}
+      ${visuals}
+      ${concepts ? `<section class="va-card"><h2 class="va-sec-title">🔑 Anahtar Kavramlar</h2><div class="va-concepts">${concepts}</div></section>` : ""}
+      ${s.takeaway ? `<section class="va-takeaway"><div aria-hidden="true">💡</div><p>${esc(s.takeaway)}</p></section>` : ""}
+    </article>`;
+    attachCopy(target);
+    target.querySelectorAll(".va-anim").forEach((el) => {
+      const data = animQueue[+el.dataset.anim];
+      if (data) controllers.push(initAnim(el, data));
+    });
+  }
+
+  window.VisualizeAnything = { render };
+})();
+
+</script>
+<script>
+window.VisualizeAnything.render({"title":"Görsel Türleri Galerisi","emoji":"🎨","tldr":"VisualizeAnything'in çizebildiği on bir görsel türünün hepsi tek sayfada.","summary":["Model, metnin yapısına göre en uygun görseli seçer","Bir metin için genelde bir ila üç görsel kullanılır","Bu sayfa yalnızca tanıtım ve test amaçlıdır"],"keyConcepts":[{"term":"Görsel tür","emoji":"🧩","definition":"İçeriğin şekline uyan çizim kalıbı"},{"term":"Özet","emoji":"📌","definition":"Metnin 3–5 maddelik çekirdeği"},{"term":"Anahtar kavram","emoji":"🔑","definition":"Okurun bilmesi gereken terim ve kısa anlamı"}],"visuals":[{"type":"mindmap","title":"Zihin haritası: Sağlıklı yaşam","caption":"","data":{"center":"Sağlıklı Yaşam","branches":[{"label":"Beslenme","emoji":"🥗","children":["Sebze ve meyve","Yeterli su","Az şeker","Lifli gıdalar"]},{"label":"Hareket","emoji":"🏃","children":["Günde 30 dk yürüyüş","Esneme","Kuvvet egzersizi"]},{"label":"Uyku","emoji":"😴","children":["7–9 saat","Düzenli saat","Ekransız son saat"]},{"label":"Zihin","emoji":"🧘","children":["Stres yönetimi","Sosyal bağlar","Hobiler","Doğada vakit"]},{"label":"Kontroller","emoji":"🩺","children":["Yıllık check-up","Diş hekimi"]},{"label":"Alışkanlıklar","emoji":"🚭","children":["Sigarasız","Ölçülü kafein","Az alkol"]}]}},{"type":"timeline","title":"Zaman çizelgesi: İnternetin kısa tarihi","caption":"","data":{"events":[{"date":"1969","title":"ARPANET","description":"İlk bilgisayar ağı bağlantısı kuruldu","emoji":"🖧"},{"date":"1989","title":"World Wide Web","description":"Tim Berners-Lee web'i önerdi","emoji":"🌐"},{"date":"1998","title":"Google","description":"Arama motoru kuruldu","emoji":"🔍"},{"date":"2007","title":"iPhone","description":"Mobil internet yaygınlaştı","emoji":"📱"}]}},{"type":"process","title":"Süreç: Çay demleme","caption":"","data":{"steps":[{"title":"Su kaynat","description":"Altta bol su","emoji":"♨️"},{"title":"Demliği ısıt","description":"Üstte boş demlik","emoji":"🫖"},{"title":"Çayı ekle","description":"Kişi başı bir tatlı kaşığı","emoji":"🍃"},{"title":"Demlen","description":"Kısık ateşte 15 dakika","emoji":"⏳"},{"title":"Servis","description":"İnce belli bardakta","emoji":"☕"}]}},{"type":"cycle","title":"Döngü: Suyun döngüsü","caption":"","data":{"steps":[{"title":"Buharlaşma","description":"Güneş suyu ısıtır","emoji":"☀️"},{"title":"Yoğunlaşma","description":"Buhar bulut olur","emoji":"☁️"},{"title":"Yağış","description":"Yağmur ve kar","emoji":"🌧️"},{"title":"Toplanma","description":"Nehir, göl, deniz","emoji":"🌊"}]}},{"type":"comparison","title":"Karşılaştırma: Ulaşım seçenekleri","caption":"","data":{"columns":[{"title":"Otobüs","emoji":"🚌","points":["Ucuz","Yavaş","Her yere gider"]},{"title":"Metro","emoji":"🚇","points":["Orta fiyat","Hızlı","Sınırlı hat"]},{"title":"Taksi","emoji":"🚕","points":["Pahalı","Kapıdan kapıya","Trafiğe bağlı"]}]}},{"type":"hierarchy","title":"Hiyerarşi: Canlıların sınıflandırılması","caption":"","data":{"root":{"label":"Canlılar","emoji":"🧬","children":[{"label":"Hayvanlar","emoji":"🐾","children":[{"label":"Omurgalılar","emoji":"🦴","children":[]},{"label":"Omurgasızlar","emoji":"🐌","children":[]}]},{"label":"Bitkiler","emoji":"🌿","children":[{"label":"Çiçekli","emoji":"🌸","children":[]},{"label":"Çiçeksiz","emoji":"🌱","children":[]}]},{"label":"Mantarlar","emoji":"🍄","children":[]}]}}},{"type":"causeEffect","title":"Neden–sonuç: Küresel ısınma","caption":"","data":{"causes":["Fosil yakıtlar","Ormansızlaşma","Sanayi tarımı"],"center":"Sera gazı artışı ve ısınma","effects":["Buzulların erimesi","Aşırı hava olayları","Deniz seviyesi yükselmesi"]}},{"type":"prosCons","title":"Artılar & eksiler: Evden çalışma","caption":"","data":{"pros":["Yol süresi yok","Esnek saatler","Daha az masraf"],"cons":["Yalnızlık","İş-ev sınırı bulanıklaşır","İletişim zorlaşır"]}},{"type":"stats","title":"Sayılarla: Dünya","caption":"","data":{"items":[{"value":"8 milyar","label":"Nüfus","emoji":"👥"},{"value":"%71","label":"Yüzeyi kaplayan su","emoji":"🌊"},{"value":"4,5 milyar yıl","label":"Yaş","emoji":"⏳"},{"value":"195","label":"Ülke","emoji":"🗺️"}]}},{"type":"code","title":"Kod örnekleri: Döngüler","caption":"","data":{"snippets":[{"title":"for döngüsü","emoji":"🔁","language":"python","code":"# 1'den 3'e kadar yazdır\nfor i in range(1, 4):\n    print(f\"Adım {i}\")","note":"range(1, 4) son değeri (4) içermez."},{"title":"Dizi üzerinde gezinme","emoji":"📋","language":"js","code":"const meyveler = [\"elma\", \"armut\"];\n\nfor (const meyve of meyveler) {\n  console.log(meyve.toUpperCase());\n}","note":"for...of, dizinin değerlerini sırayla verir."}]}},{"type":"explainer","title":"Fotosentez nasıl işler?","caption":"Sarı paketler maddelerin yaprağa girişini ve çıkışını gösterir.","data":{"concepts":[{"name":"Fotosentez","emoji":"🌱","oneLiner":"Bitkinin ışığı kullanarak sudan ve havadan besin yapması","what":"Yaprak, güneşten gelen ışığın enerjisiyle kökten gelen suyu ve havadaki karbondioksiti birleştirir. Ortaya bitkinin besini olan glikoz çıkar. Yan ürün olarak oksijen havaya bırakılır.","analogy":"Güneş enerjisiyle çalışan bir mutfak gibi: malzemeler su ve hava, ocak ışık, yemek şeker. Mutfaktan çıkan buhar da oksijen.","tip":"Işık olmadan ilk aşama durur. Bu yüzden bitkiler karanlıkta fotosentez yapamaz, sadece solunum yapar.","code":null,"animation":{"layout":"free","nodes":[{"id":"gunes","label":"Güneş","emoji":"☀️","parent":"","x":14,"y":16},{"id":"hava","label":"Hava","emoji":"🌫️","parent":"","x":14,"y":50},{"id":"kok","label":"Kök","emoji":"🥕","parent":"","x":14,"y":85},{"id":"yaprak","label":"Yaprak (kloroplast)","emoji":"🍃","parent":"","x":50,"y":50},{"id":"seker","label":"Glikoz","emoji":"🍬","parent":"","x":86,"y":30},{"id":"oksijen","label":"Oksijen","emoji":"💨","parent":"","x":86,"y":72}],"links":[{"from":"gunes","to":"yaprak"},{"from":"hava","to":"yaprak"},{"from":"kok","to":"yaprak"},{"from":"yaprak","to":"seker"},{"from":"yaprak","to":"oksijen"}],"state":{"üretilen glikoz":"0","salınan oksijen":"0"},"steps":[{"say":"Klorofil güneş ışığını yakalar. Bu enerji tüm sürecin yakıtıdır.","lines":[],"active":["yaprak"],"dim":[],"move":[{"from":"gunes","to":"yaprak","label":"ışık"}],"set":{},"notes":{"yaprak":"enerji yüklendi"},"screen":""},{"say":"Kökler topraktan su alır; su gövdeden yaprağa taşınır.","lines":[],"active":["kok"],"dim":[],"move":[{"from":"kok","to":"yaprak","label":"su (H₂O)"}],"set":{},"notes":{},"screen":""},{"say":"Yapraktaki küçük gözeneklerden havadaki karbondioksit girer.","lines":[],"active":["hava"],"dim":[],"move":[{"from":"hava","to":"yaprak","label":"CO₂"}],"set":{},"notes":{},"screen":""},{"say":"Işık enerjisiyle su parçalanır; oksijen açığa çıkar ve havaya verilir.","lines":[],"active":["oksijen"],"dim":[],"move":[{"from":"yaprak","to":"oksijen","label":"O₂"}],"set":{"salınan oksijen":"1 birim"},"notes":{},"screen":""},{"say":"Karbondioksit, depolanan enerjiyle glikoza dönüştürülür. Bitki bu şekerle büyür.","lines":[],"active":["seker"],"dim":[],"move":[{"from":"yaprak","to":"seker","label":"glikoz"}],"set":{"üretilen glikoz":"1 birim"},"notes":{},"screen":""}]}}]}}],"takeaway":"Doğru görsel, doğru içerikle eşleştiğinde bir sayfa yazıyı birkaç saniyede anlatır."}, document.getElementById("app"));
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+{
+  "title": "Fotosentez: Bitkilerin Güneşten Besin Üretmesi",
+  "emoji": "🌱",
+  "tldr": "Bitkiler ışık, su ve karbondioksiti kullanarak şeker üretir ve havaya oksijen bırakır.",
+  "summary": [
+    "Fotosentez yaprakların kloroplastlarında gerçekleşir",
+    "Girdiler: güneş ışığı, su ve karbondioksit",
+    "Çıktılar: glikoz (besin) ve oksijen",
+    "Işığa bağlı tepkimeler enerjiyi yakalar, Calvin döngüsü şekeri üretir",
+    "Dünyadaki oksijenin büyük kısmı fotosentezden gelir"
+  ],
+  "keyConcepts": [
+    {
+      "term": "Kloroplast",
+      "emoji": "🟢",
+      "definition": "Fotosentezin gerçekleştiği, klorofil içeren hücre organeli"
+    },
+    {
+      "term": "Klorofil",
+      "emoji": "🎨",
+      "definition": "Işığı soğuran ve bitkiye yeşil rengini veren pigment"
+    },
+    {
+      "term": "Glikoz",
+      "emoji": "🍬",
+      "definition": "Bitkinin enerji kaynağı olarak kullandığı basit şeker"
+    },
+    {
+      "term": "Calvin döngüsü",
+      "emoji": "🔄",
+      "definition": "Karbondioksitten şeker üreten, ışık gerektirmeyen tepkimeler"
+    }
+  ],
+  "visuals": [
+    {
+      "type": "mindmap",
+      "title": "Fotosentezin büyük resmi",
+      "caption": "Ortadan dışarı doğru okuyun: her renk bir konu başlığı.",
+      "data": {
+        "center": "Fotosentez",
+        "branches": [
+          {
+            "label": "Girdiler",
+            "emoji": "📥",
+            "children": [
+              "Güneş ışığı",
+              "Su (H₂O)",
+              "Karbondioksit (CO₂)"
+            ]
+          },
+          {
+            "label": "Çıktılar",
+            "emoji": "📤",
+            "children": [
+              "Glikoz",
+              "Oksijen (O₂)"
+            ]
+          },
+          {
+            "label": "Nerede?",
+            "emoji": "📍",
+            "children": [
+              "Yaprak",
+              "Kloroplast",
+              "Tilakoit zarı"
+            ]
+          },
+          {
+            "label": "Aşamalar",
+            "emoji": "⚙️",
+            "children": [
+              "Işığa bağlı tepkimeler",
+              "Calvin döngüsü"
+            ]
+          },
+          {
+            "label": "Önemi",
+            "emoji": "🌍",
+            "children": [
+              "Oksijen kaynağı",
+              "Besin zincirinin temeli",
+              "CO₂'yi azaltır"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "title": "Adım adım fotosentez",
+      "data": {
+        "steps": [
+          {
+            "title": "Işık soğurulur",
+            "description": "Klorofil güneş ışığını yakalar",
+            "emoji": "☀️"
+          },
+          {
+            "title": "Su parçalanır",
+            "description": "Su molekülleri ayrılır, oksijen açığa çıkar",
+            "emoji": "💧"
+          },
+          {
+            "title": "Enerji depolanır",
+            "description": "Işık enerjisi ATP ve NADPH'ye aktarılır",
+            "emoji": "🔋"
+          },
+          {
+            "title": "CO₂ bağlanır",
+            "description": "Calvin döngüsü karbondioksiti yakalar",
+            "emoji": "🌫️"
+          },
+          {
+            "title": "Şeker üretilir",
+            "description": "Depolanan enerjiyle glikoz oluşur",
+            "emoji": "🍬"
+          }
+        ]
+      }
+    },
+    {
+      "type": "explainer",
+      "title": "Fotosentez nasıl işler?",
+      "caption": "Sarı paketler maddelerin yaprağa girişini ve çıkışını gösterir.",
+      "data": {
+        "concepts": [
+          {
+            "name": "Fotosentez",
+            "emoji": "🌱",
+            "oneLiner": "Bitkinin ışığı kullanarak sudan ve havadan besin yapması",
+            "what": "Yaprak, güneşten gelen ışığın enerjisiyle kökten gelen suyu ve havadaki karbondioksiti birleştirir. Ortaya bitkinin besini olan glikoz çıkar. Yan ürün olarak oksijen havaya bırakılır.",
+            "analogy": "Güneş enerjisiyle çalışan bir mutfak gibi: malzemeler su ve hava, ocak ışık, yemek şeker. Mutfaktan çıkan buhar da oksijen.",
+            "tip": "Işık olmadan ilk aşama durur. Bu yüzden bitkiler karanlıkta fotosentez yapamaz, sadece solunum yapar.",
+            "animation": {
+              "layout": "free",
+              "nodes": [
+                {
+                  "id": "gunes",
+                  "label": "Güneş",
+                  "emoji": "☀️",
+                  "x": 14,
+                  "y": 16
+                },
+                {
+                  "id": "hava",
+                  "label": "Hava",
+                  "emoji": "🌫️",
+                  "x": 14,
+                  "y": 50
+                },
+                {
+                  "id": "kok",
+                  "label": "Kök",
+                  "emoji": "🥕",
+                  "x": 14,
+                  "y": 85
+                },
+                {
+                  "id": "yaprak",
+                  "label": "Yaprak (kloroplast)",
+                  "emoji": "🍃",
+                  "x": 50,
+                  "y": 50
+                },
+                {
+                  "id": "seker",
+                  "label": "Glikoz",
+                  "emoji": "🍬",
+                  "x": 86,
+                  "y": 30
+                },
+                {
+                  "id": "oksijen",
+                  "label": "Oksijen",
+                  "emoji": "💨",
+                  "x": 86,
+                  "y": 72
+                }
+              ],
+              "links": [
+                {
+                  "from": "gunes",
+                  "to": "yaprak"
+                },
+                {
+                  "from": "hava",
+                  "to": "yaprak"
+                },
+                {
+                  "from": "kok",
+                  "to": "yaprak"
+                },
+                {
+                  "from": "yaprak",
+                  "to": "seker"
+                },
+                {
+                  "from": "yaprak",
+                  "to": "oksijen"
+                }
+              ],
+              "state": {
+                "üretilen glikoz": "0",
+                "salınan oksijen": "0"
+              },
+              "steps": [
+                {
+                  "say": "Klorofil güneş ışığını yakalar. Bu enerji tüm sürecin yakıtıdır.",
+                  "move": [
+                    {
+                      "from": "gunes",
+                      "to": "yaprak",
+                      "label": "ışık"
+                    }
+                  ],
+                  "active": [
+                    "yaprak"
+                  ],
+                  "notes": {
+                    "yaprak": "enerji yüklendi"
+                  }
+                },
+                {
+                  "say": "Kökler topraktan su alır; su gövdeden yaprağa taşınır.",
+                  "move": [
+                    {
+                      "from": "kok",
+                      "to": "yaprak",
+                      "label": "su (H₂O)"
+                    }
+                  ],
+                  "active": [
+                    "kok"
+                  ]
+                },
+                {
+                  "say": "Yapraktaki küçük gözeneklerden havadaki karbondioksit girer.",
+                  "move": [
+                    {
+                      "from": "hava",
+                      "to": "yaprak",
+                      "label": "CO₂"
+                    }
+                  ],
+                  "active": [
+                    "hava"
+                  ]
+                },
+                {
+                  "say": "Işık enerjisiyle su parçalanır; oksijen açığa çıkar ve havaya verilir.",
+                  "move": [
+                    {
+                      "from": "yaprak",
+                      "to": "oksijen",
+                      "label": "O₂"
+                    }
+                  ],
+                  "active": [
+                    "oksijen"
+                  ],
+                  "set": {
+                    "salınan oksijen": "1 birim"
+                  }
+                },
+                {
+                  "say": "Karbondioksit, depolanan enerjiyle glikoza dönüştürülür. Bitki bu şekerle büyür.",
+                  "move": [
+                    {
+                      "from": "yaprak",
+                      "to": "seker",
+                      "label": "glikoz"
+                    }
+                  ],
+                  "active": [
+                    "seker"
+                  ],
+                  "set": {
+                    "üretilen glikoz": "1 birim"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "takeaway": "Soluduğun her nefesteki oksijen, bir bitkinin güneş ışığını besine çevirmesinin yan ürünüdür."
+}

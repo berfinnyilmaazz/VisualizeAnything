@@ -1,0 +1,520 @@
+{
+  "title": "Görsel Türleri Galerisi",
+  "emoji": "🎨",
+  "tldr": "VisualizeAnything'in çizebildiği on bir görsel türünün hepsi tek sayfada.",
+  "summary": [
+    "Model, metnin yapısına göre en uygun görseli seçer",
+    "Bir metin için genelde bir ila üç görsel kullanılır",
+    "Bu sayfa yalnızca tanıtım ve test amaçlıdır"
+  ],
+  "keyConcepts": [
+    {
+      "term": "Görsel tür",
+      "emoji": "🧩",
+      "definition": "İçeriğin şekline uyan çizim kalıbı"
+    },
+    {
+      "term": "Özet",
+      "emoji": "📌",
+      "definition": "Metnin 3–5 maddelik çekirdeği"
+    },
+    {
+      "term": "Anahtar kavram",
+      "emoji": "🔑",
+      "definition": "Okurun bilmesi gereken terim ve kısa anlamı"
+    }
+  ],
+  "visuals": [
+    {
+      "type": "mindmap",
+      "title": "Zihin haritası: Sağlıklı yaşam",
+      "data": {
+        "center": "Sağlıklı Yaşam",
+        "branches": [
+          {
+            "label": "Beslenme",
+            "emoji": "🥗",
+            "children": [
+              "Sebze ve meyve",
+              "Yeterli su",
+              "Az şeker",
+              "Lifli gıdalar"
+            ]
+          },
+          {
+            "label": "Hareket",
+            "emoji": "🏃",
+            "children": [
+              "Günde 30 dk yürüyüş",
+              "Esneme",
+              "Kuvvet egzersizi"
+            ]
+          },
+          {
+            "label": "Uyku",
+            "emoji": "😴",
+            "children": [
+              "7–9 saat",
+              "Düzenli saat",
+              "Ekransız son saat"
+            ]
+          },
+          {
+            "label": "Zihin",
+            "emoji": "🧘",
+            "children": [
+              "Stres yönetimi",
+              "Sosyal bağlar",
+              "Hobiler",
+              "Doğada vakit"
+            ]
+          },
+          {
+            "label": "Kontroller",
+            "emoji": "🩺",
+            "children": [
+              "Yıllık check-up",
+              "Diş hekimi"
+            ]
+          },
+          {
+            "label": "Alışkanlıklar",
+            "emoji": "🚭",
+            "children": [
+              "Sigarasız",
+              "Ölçülü kafein",
+              "Az alkol"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "timeline",
+      "title": "Zaman çizelgesi: İnternetin kısa tarihi",
+      "data": {
+        "events": [
+          {
+            "date": "1969",
+            "title": "ARPANET",
+            "description": "İlk bilgisayar ağı bağlantısı kuruldu",
+            "emoji": "🖧"
+          },
+          {
+            "date": "1989",
+            "title": "World Wide Web",
+            "description": "Tim Berners-Lee web'i önerdi",
+            "emoji": "🌐"
+          },
+          {
+            "date": "1998",
+            "title": "Google",
+            "description": "Arama motoru kuruldu",
+            "emoji": "🔍"
+          },
+          {
+            "date": "2007",
+            "title": "iPhone",
+            "description": "Mobil internet yaygınlaştı",
+            "emoji": "📱"
+          }
+        ]
+      }
+    },
+    {
+      "type": "process",
+      "title": "Süreç: Çay demleme",
+      "data": {
+        "steps": [
+          {
+            "title": "Su kaynat",
+            "description": "Altta bol su",
+            "emoji": "♨️"
+          },
+          {
+            "title": "Demliği ısıt",
+            "description": "Üstte boş demlik",
+            "emoji": "🫖"
+          },
+          {
+            "title": "Çayı ekle",
+            "description": "Kişi başı bir tatlı kaşığı",
+            "emoji": "🍃"
+          },
+          {
+            "title": "Demlen",
+            "description": "Kısık ateşte 15 dakika",
+            "emoji": "⏳"
+          },
+          {
+            "title": "Servis",
+            "description": "İnce belli bardakta",
+            "emoji": "☕"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cycle",
+      "title": "Döngü: Suyun döngüsü",
+      "data": {
+        "steps": [
+          {
+            "title": "Buharlaşma",
+            "description": "Güneş suyu ısıtır",
+            "emoji": "☀️"
+          },
+          {
+            "title": "Yoğunlaşma",
+            "description": "Buhar bulut olur",
+            "emoji": "☁️"
+          },
+          {
+            "title": "Yağış",
+            "description": "Yağmur ve kar",
+            "emoji": "🌧️"
+          },
+          {
+            "title": "Toplanma",
+            "description": "Nehir, göl, deniz",
+            "emoji": "🌊"
+          }
+        ]
+      }
+    },
+    {
+      "type": "comparison",
+      "title": "Karşılaştırma: Ulaşım seçenekleri",
+      "data": {
+        "columns": [
+          {
+            "title": "Otobüs",
+            "emoji": "🚌",
+            "points": [
+              "Ucuz",
+              "Yavaş",
+              "Her yere gider"
+            ]
+          },
+          {
+            "title": "Metro",
+            "emoji": "🚇",
+            "points": [
+              "Orta fiyat",
+              "Hızlı",
+              "Sınırlı hat"
+            ]
+          },
+          {
+            "title": "Taksi",
+            "emoji": "🚕",
+            "points": [
+              "Pahalı",
+              "Kapıdan kapıya",
+              "Trafiğe bağlı"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "hierarchy",
+      "title": "Hiyerarşi: Canlıların sınıflandırılması",
+      "data": {
+        "root": {
+          "label": "Canlılar",
+          "emoji": "🧬",
+          "children": [
+            {
+              "label": "Hayvanlar",
+              "emoji": "🐾",
+              "children": [
+                {
+                  "label": "Omurgalılar",
+                  "emoji": "🦴",
+                  "children": []
+                },
+                {
+                  "label": "Omurgasızlar",
+                  "emoji": "🐌",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Bitkiler",
+              "emoji": "🌿",
+              "children": [
+                {
+                  "label": "Çiçekli",
+                  "emoji": "🌸",
+                  "children": []
+                },
+                {
+                  "label": "Çiçeksiz",
+                  "emoji": "🌱",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Mantarlar",
+              "emoji": "🍄",
+              "children": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "causeEffect",
+      "title": "Neden–sonuç: Küresel ısınma",
+      "data": {
+        "causes": [
+          "Fosil yakıtlar",
+          "Ormansızlaşma",
+          "Sanayi tarımı"
+        ],
+        "center": "Sera gazı artışı ve ısınma",
+        "effects": [
+          "Buzulların erimesi",
+          "Aşırı hava olayları",
+          "Deniz seviyesi yükselmesi"
+        ]
+      }
+    },
+    {
+      "type": "prosCons",
+      "title": "Artılar & eksiler: Evden çalışma",
+      "data": {
+        "pros": [
+          "Yol süresi yok",
+          "Esnek saatler",
+          "Daha az masraf"
+        ],
+        "cons": [
+          "Yalnızlık",
+          "İş-ev sınırı bulanıklaşır",
+          "İletişim zorlaşır"
+        ]
+      }
+    },
+    {
+      "type": "stats",
+      "title": "Sayılarla: Dünya",
+      "data": {
+        "items": [
+          {
+            "value": "8 milyar",
+            "label": "Nüfus",
+            "emoji": "👥"
+          },
+          {
+            "value": "%71",
+            "label": "Yüzeyi kaplayan su",
+            "emoji": "🌊"
+          },
+          {
+            "value": "4,5 milyar yıl",
+            "label": "Yaş",
+            "emoji": "⏳"
+          },
+          {
+            "value": "195",
+            "label": "Ülke",
+            "emoji": "🗺️"
+          }
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "title": "Kod örnekleri: Döngüler",
+      "data": {
+        "snippets": [
+          {
+            "title": "for döngüsü",
+            "emoji": "🔁",
+            "language": "python",
+            "code": "# 1'den 3'e kadar yazdır\nfor i in range(1, 4):\n    print(f\"Adım {i}\")",
+            "note": "range(1, 4) son değeri (4) içermez."
+          },
+          {
+            "title": "Dizi üzerinde gezinme",
+            "emoji": "📋",
+            "language": "js",
+            "code": "const meyveler = [\"elma\", \"armut\"];\n\nfor (const meyve of meyveler) {\n  console.log(meyve.toUpperCase());\n}",
+            "note": "for...of, dizinin değerlerini sırayla verir."
+          }
+        ]
+      }
+    },
+    {
+      "type": "explainer",
+      "title": "Fotosentez nasıl işler?",
+      "caption": "Sarı paketler maddelerin yaprağa girişini ve çıkışını gösterir.",
+      "data": {
+        "concepts": [
+          {
+            "name": "Fotosentez",
+            "emoji": "🌱",
+            "oneLiner": "Bitkinin ışığı kullanarak sudan ve havadan besin yapması",
+            "what": "Yaprak, güneşten gelen ışığın enerjisiyle kökten gelen suyu ve havadaki karbondioksiti birleştirir. Ortaya bitkinin besini olan glikoz çıkar. Yan ürün olarak oksijen havaya bırakılır.",
+            "analogy": "Güneş enerjisiyle çalışan bir mutfak gibi: malzemeler su ve hava, ocak ışık, yemek şeker. Mutfaktan çıkan buhar da oksijen.",
+            "tip": "Işık olmadan ilk aşama durur. Bu yüzden bitkiler karanlıkta fotosentez yapamaz, sadece solunum yapar.",
+            "animation": {
+              "layout": "free",
+              "nodes": [
+                {
+                  "id": "gunes",
+                  "label": "Güneş",
+                  "emoji": "☀️",
+                  "x": 14,
+                  "y": 16
+                },
+                {
+                  "id": "hava",
+                  "label": "Hava",
+                  "emoji": "🌫️",
+                  "x": 14,
+                  "y": 50
+                },
+                {
+                  "id": "kok",
+                  "label": "Kök",
+                  "emoji": "🥕",
+                  "x": 14,
+                  "y": 85
+                },
+                {
+                  "id": "yaprak",
+                  "label": "Yaprak (kloroplast)",
+                  "emoji": "🍃",
+                  "x": 50,
+                  "y": 50
+                },
+                {
+                  "id": "seker",
+                  "label": "Glikoz",
+                  "emoji": "🍬",
+                  "x": 86,
+                  "y": 30
+                },
+                {
+                  "id": "oksijen",
+                  "label": "Oksijen",
+                  "emoji": "💨",
+                  "x": 86,
+                  "y": 72
+                }
+              ],
+              "links": [
+                {
+                  "from": "gunes",
+                  "to": "yaprak"
+                },
+                {
+                  "from": "hava",
+                  "to": "yaprak"
+                },
+                {
+                  "from": "kok",
+                  "to": "yaprak"
+                },
+                {
+                  "from": "yaprak",
+                  "to": "seker"
+                },
+                {
+                  "from": "yaprak",
+                  "to": "oksijen"
+                }
+              ],
+              "state": {
+                "üretilen glikoz": "0",
+                "salınan oksijen": "0"
+              },
+              "steps": [
+                {
+                  "say": "Klorofil güneş ışığını yakalar. Bu enerji tüm sürecin yakıtıdır.",
+                  "move": [
+                    {
+                      "from": "gunes",
+                      "to": "yaprak",
+                      "label": "ışık"
+                    }
+                  ],
+                  "active": [
+                    "yaprak"
+                  ],
+                  "notes": {
+                    "yaprak": "enerji yüklendi"
+                  }
+                },
+                {
+                  "say": "Kökler topraktan su alır; su gövdeden yaprağa taşınır.",
+                  "move": [
+                    {
+                      "from": "kok",
+                      "to": "yaprak",
+                      "label": "su (H₂O)"
+                    }
+                  ],
+                  "active": [
+                    "kok"
+                  ]
+                },
+                {
+                  "say": "Yapraktaki küçük gözeneklerden havadaki karbondioksit girer.",
+                  "move": [
+                    {
+                      "from": "hava",
+                      "to": "yaprak",
+                      "label": "CO₂"
+                    }
+                  ],
+                  "active": [
+                    "hava"
+                  ]
+                },
+                {
+                  "say": "Işık enerjisiyle su parçalanır; oksijen açığa çıkar ve havaya verilir.",
+                  "move": [
+                    {
+                      "from": "yaprak",
+                      "to": "oksijen",
+                      "label": "O₂"
+                    }
+                  ],
+                  "active": [
+                    "oksijen"
+                  ],
+                  "set": {
+                    "salınan oksijen": "1 birim"
+                  }
+                },
+                {
+                  "say": "Karbondioksit, depolanan enerjiyle glikoza dönüştürülür. Bitki bu şekerle büyür.",
+                  "move": [
+                    {
+                      "from": "yaprak",
+                      "to": "seker",
+                      "label": "glikoz"
+                    }
+                  ],
+                  "active": [
+                    "seker"
+                  ],
+                  "set": {
+                    "üretilen glikoz": "1 birim"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "takeaway": "Doğru görsel, doğru içerikle eşleştiğinde bir sayfa yazıyı birkaç saniyede anlatır."
+}
