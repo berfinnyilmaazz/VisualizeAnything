@@ -24,8 +24,10 @@ export async function buildStandaloneHtml(spec) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escHtml(spec.emoji)} ${escHtml(spec.title)} · VisualizeAnything</title>
 <style>
-body { margin: 0; padding: 32px 18px 60px; background: #f3f4fa; }
-.va-footer { text-align: center; color: #8a93a3; font: 13px system-ui, sans-serif; margin-top: 28px; }
+body { margin: 0; padding: 32px 18px 60px; background: #faf8f4; }
+.va-footer { text-align: center; color: #8b877d; font: 13px system-ui, sans-serif; margin-top: 28px; }
+@page { margin: 14mm 12mm; }
+@media print { body { background: #fff; padding: 0; } }
 ${css}
 </style>
 </head>

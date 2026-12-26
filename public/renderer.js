@@ -647,5 +647,17 @@
     animQueue = [];
   }
 
+  // Yazdırırken (PDF) yatay kayan geniş görseller sayfadan taşmasın: sayfa genişliğine orantılı küçült.
+  const PRINT_WIDTH = 640; // A4, 12 mm kenar boşluğu ve kart iç boşluğu düşülünce kalan genişlik (px)
+  window.addEventListener("beforeprint", () => {
+    document.querySelectorAll(".va-scroll > *").forEach((el) => {
+      const w = el.scrollWidth;
+      if (w > PRINT_WIDTH) el.style.zoom = String(PRINT_WIDTH / w);
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    document.querySelectorAll(".va-scroll > *").forEach((el) => { el.style.zoom = ""; });
+  });
+
   window.VisualizeAnything = { render, dispose };
 })();

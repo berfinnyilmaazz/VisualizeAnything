@@ -214,11 +214,14 @@
     head.appendChild(el("div", "spacer"));
     const openBtn = el("button", "mini-btn", "Yeni sekmede aç");
     const dlBtn = el("button", "mini-btn", "HTML indir");
-    openBtn.type = dlBtn.type = "button";
-    openBtn.title = "Tek başına sayfa olarak açar; oradan yazdırabilir ya da PDF'e çevirebilirsiniz.";
+    const pdfBtn = el("button", "mini-btn", "PDF indir");
+    openBtn.type = dlBtn.type = pdfBtn.type = "button";
+    openBtn.title = "Görseli tek başına bir sayfa olarak açar.";
+    pdfBtn.title = "Görseli açar ve kaydetme penceresini getirir: Hedef olarak \"PDF olarak kaydet\" seçin.";
     openBtn.addEventListener("click", () => exportSpec(msg.spec, "open"));
     dlBtn.addEventListener("click", () => exportSpec(msg.spec, "download"));
-    head.append(openBtn, dlBtn);
+    pdfBtn.addEventListener("click", () => exportSpec(msg.spec, "pdf"));
+    head.append(openBtn, dlBtn, pdfBtn);
     const viz = el("div", "viz");
     row.appendChild(viz);
     VA.render(msg.spec, viz);
@@ -359,7 +362,7 @@
 
   async function exportSpec(spec, mode) {
     // Yeni sekme açılışı tarayıcı engeline takılmasın diye pencereyi hemen aç.
-    const win = mode === "open" ? window.open("", "_blank") : null;
+    const win = mode === "open" || mode === "pdf" ? window.open("", "_blank") : null;
     try {
       const res = await fetch("/api/export", {
         method: "POST",
@@ -367,7 +370,14 @@
         body: JSON.stringify({ spec }),
       });
       if (!res.ok) throw new Error("HTML oluşturulamadı.");
-      const url = URL.createObjectURL(await res.blob());
+      let blob = await res.blob();
+      if (mode === "pdf") {
+        // Sayfa çizilince yazdırma penceresi kendiliğinden açılsın. Sekme başlığı PDF dosya adı olur.
+        const name = JSON.stringify(spec.title || "Görsel özet").replace(/</g, "\\u003c");
+        const auto = `<script>document.title=${name};addEventListener("load",()=>setTimeout(()=>print(),600));<\/script>`;
+        blob = new Blob([(await blob.text()).replace(/<\/body>(?![\s\S]*<\/body>)/i, auto + "</body>")], { type: "text/html" });
+      }
+      const url = URL.createObjectURL(blob);
       if (win) {
         win.location.href = url;
       } else {

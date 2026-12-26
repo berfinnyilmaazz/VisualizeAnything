@@ -371,4 +371,8 @@
   .va-card, .va-hero, .va-takeaway { box-shadow: none; break-inside: avoid; }
   .va-hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .va-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .va-scroll { overflow: visible; padding-bottom: 0; }
+  /* Kendi kartı bir sayfaya sığmayan görsellerde başlık içerikten ayrı sayfada kalmasın. */
+  .va-card:has(.va-ex) { break-inside: auto; }
+  .va-visual-head, .va-caption, .va-sec-title { break-after: avoid; }
 }
