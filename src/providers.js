@@ -11,10 +11,11 @@ import path from "node:path";
 
 // Model adları değişebilir; .env'den her zaman ezilebilir.
 const DEFAULT_MODELS = {
-  anthropic: "claude-opus-5-5",
+  anthropic: "claude-opus-5-6",
   openai: "gpt-4.1-mini",
   gemini: "gemini-2.5-flash",
-  "claude-code": "",
+  // Boş bırakılırsa Claude Code kendi varsayılanını ("opus" takma adı) kullanır.
+  "claude-code": "claude-opus-5-6",
 };
 
 const MODEL_VARS = {
@@ -44,8 +45,10 @@ const claudeBin = () => (process.env.CLAUDE_CODE_PATH || "").trim() || "claude";
 const CLAUDE_FALLBACK_MODELS = new Set([
   "claude-fable-5-2",
   "claude-fable-5-1",
+  "claude-opus-5-6",
   "claude-opus-5-5",
   "claude-opus-5",
+  "claude-sonnet-5-6",
   "claude-sonnet-5-5",
 ]);
 
@@ -75,7 +78,7 @@ async function callAnthropic({ model, system, text }) {
     system,
     messages: [{ role: "user", content: text }],
   };
-  // Opus 5.5'te varsayılan efor "medium"; özetleme için yeterli, açıkça yazıyoruz.
+  // Opus 5.6'da varsayılan efor "medium"; özetleme için yeterli, açıkça yazıyoruz.
   if (/^claude-(opus|sonnet|fable|mythos|haiku)-5/.test(model)) {
     params.output_config = { effort: "medium" };
   }
