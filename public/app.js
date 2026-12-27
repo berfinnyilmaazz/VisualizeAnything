@@ -236,7 +236,7 @@
     const label = el("span", "", "Metin okunuyor…");
     line.append(dots, label);
     head.appendChild(line);
-    const steps = ["Metin okunuyor…", "Ana fikirler çıkarılıyor…", "Kavramlar açıklanıyor…", "Canlandırmalar hazırlanıyor…", "Çiziliyor…"];
+    const steps = ["Metin okunuyor…", "Ana fikirler çıkarılıyor…", "Kavramlar açıklanıyor…", "Canlandırmalar hazırlanıyor…", "Çiziliyor… Uzun metinlerde bu birkaç dakika sürebilir."];
     let i = 0;
     const timer = setInterval(() => {
       i = Math.min(i + 1, steps.length - 1);

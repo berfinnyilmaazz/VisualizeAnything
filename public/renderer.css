@@ -346,6 +346,22 @@
 .va-concept-term { font-weight: 700; color: var(--ink); }
 .va-concept-def { color: var(--muted); font-size: 0.93rem; }
 
+/* Ayrıntılar */
+.va-det { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+.va-det-group { border-left: 3px solid var(--c); background: #faf8f4; border-radius: 8px; padding: 14px 16px; break-inside: avoid; }
+.va-det-title { margin: 0 0 8px; font-size: 1rem; }
+.va-det-group ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.va-det-group li { line-height: 1.5; }
+.va-det-group li::marker { color: var(--c); }
+
+/* İçindekiler */
+.va-toc ul { margin: 0; padding: 0; list-style: none; columns: 2 260px; column-gap: 32px; }
+.va-toc li { margin: 0 0 6px; break-inside: avoid; }
+.va-toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.va-toc a:hover { border-bottom-color: var(--ink); }
+.va-visual { scroll-margin-top: 16px; }
+@media print { .va-toc { display: none; } }
+
 /* Akılda kalsın */
 .va-takeaway {
   display: flex; gap: 14px; align-items: center; padding: 18px 22px; border-radius: 10px;

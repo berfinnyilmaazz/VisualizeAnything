@@ -14,7 +14,11 @@ export const VISUAL_TYPES = [
   "stats",
   "code",
   "explainer",
+  "details",
 ];
+
+// Bir sayfadaki en fazla görsel sayısı. Uzun metinler bölüm bölüm, çok sayıda görselle anlatılır.
+const MAX_VISUALS = 80;
 
 const ANIM_LAYOUTS = ["tree", "row", "circle", "free"];
 
@@ -34,7 +38,7 @@ export function extractJson(raw) {
   }
 }
 
-const str = (v, max = 400) => (typeof v === "string" ? v.trim().slice(0, max) : v == null ? "" : String(v).slice(0, max));
+const str = (v, max = 800) => (typeof v === "string" ? v.trim().slice(0, max) : v == null ? "" : String(v).slice(0, max));
 const arr = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
 const strList = (v, max) => arr(v, max).map((x) => str(x)).filter(Boolean);
 
@@ -47,7 +51,7 @@ function cleanCode(v) {
     .replace(/\n?```\s*$/, "")
     .replace(/^\n+/, "")
     .replace(/\s+$/, "")
-    .slice(0, 2500);
+    .slice(0, 8000);
 }
 
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
@@ -141,7 +145,7 @@ function normTree(node, depth) {
   return {
     label: str(node?.label ?? node?.title),
     emoji: str(node?.emoji, 16),
-    children: depth >= 3 ? [] : arr(node?.children, 6).map((c) => normTree(c, depth + 1)).filter((c) => c.label),
+    children: depth >= 4 ? [] : arr(node?.children, 10).map((c) => normTree(c, depth + 1)).filter((c) => c.label),
   };
 }
 
@@ -150,40 +154,40 @@ function normData(type, d = {}) {
     case "mindmap":
       return {
         center: str(d.center),
-        branches: arr(d.branches, 8)
-          .map((b) => ({ label: str(b?.label), emoji: str(b?.emoji, 16), children: strList(b?.children, 5) }))
+        branches: arr(d.branches, 9)
+          .map((b) => ({ label: str(b?.label), emoji: str(b?.emoji, 16), children: strList(b?.children, 7) }))
           .filter((b) => b.label),
       };
     case "timeline":
       return {
-        events: arr(d.events, 12)
+        events: arr(d.events, 60)
           .map((e) => ({ date: str(e?.date, 60), title: str(e?.title), description: str(e?.description), emoji: str(e?.emoji, 16) }))
           .filter((e) => e.title || e.date),
       };
     case "process":
     case "cycle":
-      return { steps: arr(d.steps, 10).map(normStep).filter((s) => s.title) };
+      return { steps: arr(d.steps, 14).map(normStep).filter((s) => s.title) };
     case "comparison":
       return {
-        columns: arr(d.columns, 4)
-          .map((c) => ({ title: str(c?.title), emoji: str(c?.emoji, 16), points: strList(c?.points, 8) }))
+        columns: arr(d.columns, 5)
+          .map((c) => ({ title: str(c?.title), emoji: str(c?.emoji, 16), points: strList(c?.points, 20) }))
           .filter((c) => c.title),
       };
     case "hierarchy":
       return { root: normTree(d.root, 0) };
     case "causeEffect":
-      return { causes: strList(d.causes, 6), center: str(d.center), effects: strList(d.effects, 6) };
+      return { causes: strList(d.causes, 10), center: str(d.center), effects: strList(d.effects, 10) };
     case "prosCons":
-      return { pros: strList(d.pros, 8), cons: strList(d.cons, 8) };
+      return { pros: strList(d.pros, 20), cons: strList(d.cons, 20) };
     case "stats":
       return {
-        items: arr(d.items, 8)
+        items: arr(d.items, 24)
           .map((i) => ({ value: str(i?.value, 40), label: str(i?.label), emoji: str(i?.emoji, 16) }))
           .filter((i) => i.value),
       };
     case "code":
       return {
-        snippets: arr(d.snippets, 8)
+        snippets: arr(d.snippets, 30)
           .map((c) => ({
             title: str(c?.title),
             emoji: str(c?.emoji, 16),
@@ -195,7 +199,13 @@ function normData(type, d = {}) {
           .filter((c) => c.code),
       };
     case "explainer":
-      return { concepts: arr(d.concepts, 12).map(normConcept).filter((c) => c.name) };
+      return { concepts: arr(d.concepts, 40).map(normConcept).filter((c) => c.name) };
+    case "details":
+      return {
+        groups: arr(d.groups, 30)
+          .map((g) => ({ title: str(g?.title), emoji: str(g?.emoji, 16), points: strList(g?.points, 40) }))
+          .filter((g) => g.title || g.points.length),
+      };
     default:
       return {};
   }
@@ -214,6 +224,7 @@ function isEmpty(type, data) {
     case "stats": return data.items.length === 0;
     case "code": return data.snippets.length === 0;
     case "explainer": return data.concepts.length === 0;
+    case "details": return data.groups.length === 0;
     default: return true;
   }
 }
@@ -221,7 +232,7 @@ function isEmpty(type, data) {
 /** Görselleştirme JSON'unu temizler; bozuk ya da bilinmeyen parçaları atar. */
 export function normalizeSpec(spec) {
   if (!spec || typeof spec !== "object") throw new Error("Görselleştirme verisi bir JSON nesnesi olmalı.");
-  const visuals = arr(spec.visuals, VISUAL_TYPES.length)
+  const visuals = arr(spec.visuals, MAX_VISUALS)
     .filter((v) => VISUAL_TYPES.includes(v?.type))
     .map((v) => ({ type: v.type, title: str(v.title), caption: str(v.caption), data: normData(v.type, v.data) }))
     .filter((v) => !isEmpty(v.type, v.data));
@@ -230,8 +241,8 @@ export function normalizeSpec(spec) {
     title: str(spec.title) || "Görsel Özet",
     emoji: str(spec.emoji, 16) || "✨",
     tldr: str(spec.tldr, 600),
-    summary: strList(spec.summary, 7),
-    keyConcepts: arr(spec.keyConcepts, 8)
+    summary: strList(spec.summary, 10),
+    keyConcepts: arr(spec.keyConcepts, 40)
       .map((k) => ({ term: str(k?.term), emoji: str(k?.emoji, 16), definition: str(k?.definition) }))
       .filter((k) => k.term),
     visuals,

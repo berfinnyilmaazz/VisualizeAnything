@@ -74,7 +74,8 @@ async function callAnthropic({ model, system, text }) {
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const params = {
     model,
-    max_tokens: 32000,
+    // Metnin tamamı görselleştirildiği için çıktı uzun olabilir; Opus 5.6 en fazla 128K üretir.
+    max_tokens: 128000,
     system,
     messages: [{ role: "user", content: text }],
   };
@@ -147,8 +148,10 @@ async function callClaudeCode({ model, system, text }) {
   // Boş bir ANTHROPIC_API_KEY, aboneliğin yerine geçmeye çalışmasın.
   const env = { ...process.env };
   for (const k of ["ANTHROPIC_API_KEY", "ANTHROPIC_MODEL"]) if (!env[k]) delete env[k];
+  // Uzun metinlerin eksiksiz görselleştirmesi varsayılan çıktı sınırına sığmayabilir.
+  if (!env.CLAUDE_CODE_MAX_OUTPUT_TOKENS) env.CLAUDE_CODE_MAX_OUTPUT_TOKENS = "128000";
 
-  const timeoutMs = Number(process.env.CLAUDE_CODE_TIMEOUT_MS) || 10 * 60 * 1000;
+  const timeoutMs = Number(process.env.CLAUDE_CODE_TIMEOUT_MS) || 30 * 60 * 1000;
   try {
     const { code, out, err } = await new Promise((resolve, reject) => {
       const child = spawn(claudeBin(), args, { cwd: dir, env, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] });

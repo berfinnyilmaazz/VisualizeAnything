@@ -590,10 +590,26 @@
     return index + `<div class="va-ex-list">${cards}</div>`;
   }
 
-  const RENDERERS = { mindmap, timeline, process, cycle, comparison, hierarchy, causeEffect, prosCons, stats, code, explainer };
+  // Şekle oturmayan bilgiler (tanımlar, kurallar, listeler) gruplar halinde. "Terim: açıklama"
+  // biçimindeki maddelerde terim kalın gösterilir.
+  function details(d) {
+    const point = (p) => {
+      const m = p.match(/^([^:]{1,60}):\s+(.+)$/s);
+      return m ? `<li><strong>${esc(m[1])}:</strong> ${esc(m[2])}</li>` : `<li>${esc(p)}</li>`;
+    };
+    return `<div class="va-det">${d.groups
+      .map(
+        (g, i) => `<div class="va-det-group" style="--c:${color(i)}">
+          ${g.title ? `<h3 class="va-det-title">${emo(g.emoji)}${esc(g.title)}</h3>` : ""}
+          <ul>${g.points.map(point).join("")}</ul></div>`
+      )
+      .join("")}</div>`;
+  }
+
+  const RENDERERS = { mindmap, timeline, process, cycle, comparison, hierarchy, causeEffect, prosCons, stats, code, explainer, details };
   const TYPE_LABELS = {
     mindmap: "Zihin Haritası", timeline: "Zaman Çizelgesi", process: "Süreç", cycle: "Döngü",
-    comparison: "Karşılaştırma", hierarchy: "Hiyerarşi", causeEffect: "Neden–Sonuç", prosCons: "Artılar & Eksiler", stats: "Sayılarla", code: "Kod Örnekleri", explainer: "Kavram Anlatımı",
+    comparison: "Karşılaştırma", hierarchy: "Hiyerarşi", causeEffect: "Neden–Sonuç", prosCons: "Artılar & Eksiler", stats: "Sayılarla", code: "Kod Örnekleri", explainer: "Kavram Anlatımı", details: "Ayrıntılar",
   };
 
   // ---------- Sayfa ----------
@@ -619,27 +635,44 @@
         <div><div class="va-concept-term">${esc(k.term)}</div><div class="va-concept-def">${esc(k.definition)}</div></div></div>`
       )
       .join("");
+    const tocId = `va-sec-${exSeq++}-`;
     const visuals = (s.visuals || [])
-      .map((v) => {
+      .map((v, i) => {
         const fn = RENDERERS[v.type];
         if (!fn) return "";
         let body;
         try { body = fn(v.data); } catch (e) { body = `<p class="va-error">Bu görsel çizilemedi.</p>`; }
-        return `<section class="va-card va-visual va-type-${v.type}">
+        return `<section class="va-card va-visual va-type-${v.type}" id="${tocId}${i}">
           <div class="va-visual-head"><span class="va-badge">${TYPE_LABELS[v.type]}</span><h2>${esc(v.title)}</h2></div>
           ${v.caption ? `<p class="va-caption">${esc(v.caption)}</p>` : ""}${body}</section>`;
       })
       .join("");
+    // Uzun sayfalarda bölümlere hızlı geçiş.
+    const toc = (s.visuals || []).length >= 5
+      ? `<nav class="va-card va-toc"><h2 class="va-sec-title">İçindekiler</h2><ul>${s.visuals
+          .map((v, i) => `<li><a href="#${tocId}${i}">${esc(v.title || TYPE_LABELS[v.type])}</a></li>`)
+          .join("")}</ul></nav>`
+      : "";
 
     target.innerHTML = `<article class="va-root">
       <header class="va-hero"><div class="va-hero-emoji" aria-hidden="true">${esc(s.emoji || "✨")}</div>
         <div><h1>${esc(s.title)}</h1>${s.tldr ? `<p class="va-tldr"><strong>Kısaca:</strong> ${esc(s.tldr)}</p>` : ""}</div></header>
       ${summary ? `<section class="va-card"><h2 class="va-sec-title">📌 Ana Fikirler</h2><ol class="va-summary">${summary}</ol></section>` : ""}
+      ${toc}
       ${visuals}
       ${concepts ? `<section class="va-card"><h2 class="va-sec-title">🔑 Anahtar Kavramlar</h2><div class="va-concepts">${concepts}</div></section>` : ""}
       ${s.takeaway ? `<section class="va-takeaway"><div aria-hidden="true">💡</div><p>${esc(s.takeaway)}</p></section>` : ""}
     </article>`;
     attachCopy(target);
+    // Sayfa içi bağlantılar adres çubuğunu değiştirmesin (sohbet adresi #sohbet=... orada tutulur).
+    target.querySelectorAll('.va-toc a, .va-ex-index a').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const el = document.getElementById(a.getAttribute("href").slice(1));
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
     target.querySelectorAll(".va-anim").forEach((el) => {
       const data = animQueue[+el.dataset.anim];
       if (data) target.__vaControllers.push(initAnim(el, data));
